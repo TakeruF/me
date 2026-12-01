@@ -174,7 +174,10 @@ for (const locale of locales) {
   assert.ok(html.includes('href="mailto:me@takeruf.com"'), `${locale}${route} footer contact`);
  }
  const notes = read(`out/${locale}/projects/token-meter/releases.html`);
- assert.equal((notes.match(/class="release-card"/g)||[]).length, 25, `${locale} release notes`);
+ assert.equal((notes.match(/class="release-card"/g)||[]).length, 26, `${locale} release notes`);
+ assert.ok(notes.includes('1.3.1'), `${locale} current Token Meter release`);
+ const tokenPrivacy = read(`out/${locale}/projects/token-meter/privacy.html`);
+ assert.ok(!/TokenMeterSetup|USERPROFILE|credentials\.json/.test(tokenPrivacy), `${locale} macOS-only Token Meter privacy policy`);
  assert.ok(!read(`out/${locale}/projects/token-meter.html`).includes('takeruf.github.io/token_meter'));
 }
 assert.equal((read('out/sitemap.xml').match(/<url>/g)||[]).length,100);
