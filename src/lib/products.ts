@@ -279,7 +279,7 @@ export const products: Product[] = [
     }
   ],
   "notes": [
-    "2026年11月19日時点では1.4.0を配信中。アップデート時にカスタム設定が失われる問題を修正した1.4.1はGoogle Playの審査中です。",
+    "2026年11月19日、1.4.1をGoogle Playで配信開始。スマートフォンの操作画面とキーボード表示時の改善に加え、アップデート時にカスタム設定が失われる問題を修正しました。",
     "Google Playからインストール・更新します。今後の公式配布先はGoogle Playのみです。",
     "旧GitHub／Webサイト版とは署名が異なるため、上書き移行できない場合があります。アンインストールすると端末内のタブ・ブックマーク・設定・サイトデータが削除されます。",
     "GitHubはソースコードと更新履歴の公開先です。新しいAPKの配布は行いません。",
@@ -676,12 +676,16 @@ export const products: Product[] = [
     headline: "このアプリは、この言語で。",
     description:
       "端末全体の言語を変えずに、アプリごとの表示言語を設定するAndroidユーティリティ。標準の「アプリの言語」に出てこないアプリも選べます。",
-    platforms: "Android 13+ · Shizuku",
+    platforms: "Android 13+ · Shizuku · Google Play",
     primary: {
-      label: "ダウンロード",
-      href: "https://github.com/TakeruF/android-perapp-language-selector/releases/latest",
+      label: "Google Play",
+      href: "https://play.google.com/store/apps/details?id=com.takeruf.perapplocale",
     },
     links: [
+      {
+        label: "GitHub APK",
+        href: "https://github.com/TakeruF/android-perapp-language-selector/releases/latest",
+      },
       {
         label: "GitHub・使い方",
         href: "https://github.com/TakeruF/android-perapp-language-selector",
