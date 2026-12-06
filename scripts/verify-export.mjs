@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 const read = path => readFileSync(path, 'utf8');
 const locales = ['en', 'ja', 'zh', 'ko'];
+const llms = read('out/llms.txt');
+assert.ok(llms.startsWith('# Takeru — Developer & Product Builder\n'), 'llms.txt: Markdown index');
+assert.ok(!llms.includes('<html'), 'llms.txt: plain text response');
+assert.equal(read('out/en/llms.txt'), llms, 'llms.txt: root uses the English export');
+for (const locale of locales) {
+ assert.ok(read(`out/${locale}/llms.txt`).startsWith('# Takeru — Developer & Product Builder\n'), `${locale}: agent index`);
+ assert.ok(llms.includes(`https://takeruf.com/${locale})`), `${locale}: agent language entry point`);
+}
+for (const [, href] of llms.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g)) {
+ const url = new URL(href);
+ if (url.origin !== 'https://takeruf.com') continue;
+ const file = `out${url.pathname}`;
+ const htmlFile = url.pathname.match(/^\/(en|ja|zh|ko)$/) ? `${file}/index.html` : `${file}.html`;
+ assert.ok(existsSync(htmlFile), `llms.txt: missing destination ${href}`);
+ assert.ok(read(htmlFile).includes(`rel="canonical" href="${href}"`), `llms.txt: canonical destination ${href}`);
+}
 const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.3.1', '1.7.1', '1.0.0-rc.5'].every(version => html.includes(version));
 
 // Check the deployable files, including scripts added by Next and standalone pages.

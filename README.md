@@ -72,6 +72,12 @@ The old Vercel portfolio uses `vercel.json` to permanently redirect to the match
 
 Run `npm run build:edgeone` then `npm run verify:export` to check the deployable artifact. A single-language development preview uses `SITE_LOCALE=zh SITE_BASE_PATH=/zh npm run dev` (replace `zh` as needed); use the assembled static output to test all four languages together.
 
+## Agent index
+
+`/llms.txt` provides a concise English index of products, site languages, documentation, policies and source repositories. `src/app/llms.txt/route.ts` generates it from the public product catalog and existing English translations; hidden products are excluded and projects under development are labeled separately. Current versions and download requirements remain on the linked product pages.
+
+The locale build also places the English export at `out/llms.txt`. Each locale retains an English index, with upstream documentation links following that locale's catalog. `npm run verify:export` checks the root export and locale entry points and verifies that site-owned links lead to exported canonical pages. When adding a site-owned document that is not in a product's resource links, add it to the route's documentation list.
+
 ## Nagi
 
 Nagi uses the shared product catalog, homepage and localized detail pages at `/{en,ja,zh,ko}/projects/nagi`. The legacy `/nagi` URL redirects using the browser language, with English as the fallback, like other legacy project routes. APKs stay at `/nagi/` so existing download URLs continue to work.
