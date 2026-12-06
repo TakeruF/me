@@ -16,6 +16,8 @@ for (const locale of locales) {
 rmSync('out', { recursive: true, force: true });
 mkdirSync('out');
 for (const locale of locales) cpSync(path.join(staging, locale), `out/${locale}`, { recursive: true });
+// Keep the generated English agent index at the conventional domain-root URL.
+cpSync('out/en/llms.txt', 'out/llms.txt');
 // Next's root metadata image uses an absolute, domain-root URL. Keep that URL
 // available alongside the locale-specific static exports.
 cpSync('out/ja/opengraph-image', 'out/opengraph-image');
