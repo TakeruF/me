@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 const read = path => readFileSync(path, 'utf8');
 const locales = ['en', 'ja', 'zh', 'ko'];
+const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.3.1', '1.7.1', '1.0.0-rc.5'].every(version => html.includes(version));
 
 // Check the deployable files, including scripts added by Next and standalone pages.
 function verifyScriptPolicies(directory) {
@@ -85,8 +86,10 @@ for (const locale of locales) {
  assert.ok(read('out/sitemap.xml').includes(`https://takeruf.com/${locale}/projects/androp`));
  assert.equal((androp.match(/class="screen-slide /g)||[]).length, 4, `${locale} anDrop demo gallery`);
  assert.ok(androp.includes('OPPO Find X9 Pro') && androp.includes('OPPO Pad 4 Pro'), `${locale} tested anDrop devices`);
- assert.ok(androp.includes('1.3.0') && androp.includes('Pura 70'), `${locale} anDrop release coverage`);
- assert.ok(androp.includes('https://github.com/TakeruF/androp/releases/tag/v1.3.0'), `${locale} anDrop release notes`);
+ assert.ok(androp.includes('1.3.8') && androp.includes('Pura 70'), `${locale} anDrop release coverage`);
+ assert.ok(androp.includes('https://github.com/TakeruF/androp/releases/tag/v1.3.8'), `${locale} anDrop release notes`);
+ assert.ok(androp.includes(locale === 'zh' ? '通过 anDrop 发送原始文件' : 'Send Originals with anDrop'), `${locale} anDrop original-file sending`);
+ assert.ok(!androp.includes('最大16ファイル') && !androp.includes('maximum of 16 files'), `${locale} retired Huawei caps absent`);
  assert.ok(!androp.includes('TakeruF/cn-android-share'), `${locale} current anDrop repository`);
  assert.ok(androp.includes('App Sandbox') && androp.includes('4 MiB'), `${locale} anDrop sandbox and physical test scope`);
  const andropCopy = {
@@ -103,6 +106,19 @@ for (const locale of locales) {
  assert.ok(inapp.includes('https://github.com/TakeruF/inapp-alt-tab/releases/latest'), `${locale} InApp download`);
  assert.ok(read(`out/${locale}/work.html`).match(/<section[^>]*id="everyday"[\s\S]*?inapp-alt-tab[\s\S]*?<\/section>/), `${locale} InApp everyday category`);
  assert.ok(read('out/sitemap.xml').includes(`https://takeruf.com/${locale}/projects/inapp-alt-tab`));
+ const publishedVersions = {
+  'androp': '1.3.8', 'nagi': '1.7.1', 'token-meter': '1.3.1',
+  'inapp-alt-tab': '1.2.1', 'per-app-language': '1.0.6',
+  'furigana-keyboard': '1.0.0-rc.5', 'ai-dict': '0.4.0',
+ };
+ for (const [slug, version] of Object.entries(publishedVersions)) {
+  const html = read(`out/${locale}/projects/${slug}.html`);
+  assert.ok(html.includes(version), `${locale}/${slug} published version ${version}`);
+ }
+ assert.ok(inapp.includes('Developer ID'), `${locale} InApp signed distribution`);
+ assert.ok(homeVersions(read(`out/${locale}/index.html`)), `${locale} homepage app versions`);
+ const perApp = read(`out/${locale}/projects/per-app-language.html`);
+ assert.ok(perApp.includes('https://shizustore.com/apps/android-perapp-language-selector'), `${locale} ShizuStore distribution`);
  const token = read(`out/${locale}/projects/token-meter.html`);
  assert.equal((token.match(/class="screen-slide /g)||[]).length,3);
  assert.equal((token.match(/class="story-section /g)||[]).length,6);

@@ -1,18 +1,17 @@
 # Takeru — Portfolio
 
 A product-focused portfolio based on [TakeruF's GitHub profile](https://github.com/TakeruF/TakeruF).
-Complete English, Japanese and Simplified Chinese introductions, expressive typography, original product screenshots, and a responsive layout.
+Complete English, Japanese, Simplified Chinese and Korean introductions, expressive typography, original product screenshots, and a responsive layout.
 
 ## Content
 
-- **Products:** Nagi, Hanlu, Token Meter, Furigana Keyboard, Per-App Language
+- **Products:** anDrop, Nagi, InApp Alt Tab, Hanlu, Hanlu Dict, Token Meter, Furigana Keyboard, Per-App Language and more
 - **Open source:** China Rail MCP, Japan Rail MCP, MCP Mail Core, Silkroad MCP
 - **About:** introduction and technology stack
-- **All work:** `/work` lists 16 products by category
+- **All work:** `/work` groups the public catalog by category, including clearly marked projects under development
 - **Product introductions:** `/projects/<slug>` explains features, supported platforms and requirements, then links to the existing app, documentation or download destination
 
-Product descriptions and destinations were checked against the profile README on 2026-09-07.
-Screenshots in `public/projects/` come from the product assets linked in that README and the corresponding repositories. Current product READMEs were checked on 2026-09-07; Token Meter is supported on macOS only.
+App versions, distribution links and changed product descriptions were checked against public stores and upstream release documentation on 2026-12-06. See [content sources and verification scope](docs/content-freshness.md). Screenshots in `public/projects/` come from the corresponding product assets; version-specific demo captures remain labeled with their original version. Token Meter is supported on macOS only.
 
 This domain is for product introductions. Application hosting, local browser data, OAuth settings, release feeds and privacy-policy URLs are preserved. See [migration decisions](docs/domain-migration.md).
 
@@ -33,7 +32,7 @@ Built with Next.js, React, TypeScript, and Lucide. Typography uses DM Sans and N
 The page is rendered as a Server Component. Motion uses CSS and respects reduced-motion preferences.
 
 - `src/app/page.tsx`: product content, links, and page sections
-- `src/lib/products.ts`: the 16-product introduction catalog
+- `src/lib/products.ts`: product introduction catalog
 - `src/app/work/page.tsx`: product directory
 - `src/app/projects/[slug]/page.tsx`: statically generated product introductions
 - `src/app/globals.css`: visual system and responsive layouts
@@ -63,15 +62,15 @@ The old Vercel portfolio uses `vercel.json` to permanently redirect to the match
 
 ## Languages
 
-- `/en`, `/ja`, `/zh`: localized homepages, collections and product introductions.
+- `/en`, `/ja`, `/zh`, `/ko`: localized homepages, collections and product introductions.
 - The header and footer switch language while retaining the current product.
 - Original product names, screenshot contents and signature copy such as “Curiosity, made useful.” remain in their original language.
 - `src/lib/i18n/`: authored translations for visible copy, accessible labels and metadata. Server-rendered translation keeps content readable before JavaScript loads; only the gallery controls hydrate.
-- `scripts/build-locales.mjs`: builds three isolated static exports, assembles them under their locale prefixes, preserves legacy URLs, and creates the 51-URL sitemap with language alternates.
+- `scripts/build-locales.mjs`: builds four isolated static exports, assembles them under their locale prefixes, preserves legacy URLs, and creates the sitemap with language alternates.
 - F1 Harmony uses the complete original standalone page with translated text and a matching language selector. Its original CSS, animation script and screenshots are preserved.
 - Hanlu continues to link directly to `hanlu.app/about`. Product applications and lightweight tools keep their original hosting.
 
-Run `npm run build:edgeone` then `npm run verify:export` to check the deployed artifact. A single-language development preview uses `SITE_LOCALE=zh SITE_BASE_PATH=/zh npm run dev` (replace `zh` as needed); use the assembled static output to test all three languages together.
+Run `npm run build:edgeone` then `npm run verify:export` to check the deployable artifact. A single-language development preview uses `SITE_LOCALE=zh SITE_BASE_PATH=/zh npm run dev` (replace `zh` as needed); use the assembled static output to test all four languages together.
 
 ## Nagi
 
@@ -81,7 +80,7 @@ Nagi uses the shared product catalog, homepage and localized detail pages at `/{
 
 The privacy policy is published at `/{en,ja,zh,ko}/projects/androp/privacy`, linked from the app and product page. English and Chinese policy files mirror `TakeruF/androp`'s `docs/privacy.en.md` and `docs/privacy.md`; update those copies and the Japanese/Korean translations together when data handling changes. The policy distinguishes GitHub/Sparkle updates from the Mac App Store build configuration and does not imply App Store availability.
 
-anDrop is listed under Everyday tools and at `/{en,ja,zh,ko}/projects/androp`, with GitHub Releases as its download destination. The short URL `/androp` redirects to the product page using the browser language, with English as the fallback, while retaining the query string and fragment. Copy and compatibility scope match anDrop 1.3.0: App Sandbox, custom save-folder reselection after upgrading, and verified 4 MiB round trips on OPPO Pad 4 Pro and Huawei Pura 70. OPPO Find X9 Pro was tested in earlier releases; its 1.3.0 sandbox retest remains outstanding. The page also covers Huawei Share, per-recipient sends, trusted devices and the Petal quit recommendation. The four app views use fictional data. Chinese pages use the Simplified Chinese app captures; English, Japanese and Korean pages use the English captures. See [image sources and rights](docs/androp-assets.md).
+anDrop is listed under Everyday tools and at `/{en,ja,zh,ko}/projects/androp`, with GitHub Releases as its download destination. The short URL `/androp` redirects to the product page using the browser language, with English as the fallback, while retaining the query string and fragment. Copy covers 1.3.8, including optional Photos import and removal of successfully imported received copies, original-file sending, and the Huawei product-limit removal in 1.3.2. Historical physical-test scope remains dated to the tested build; it is not a new 1.3.8 device test. The four app views use fictional data and remain labeled as 1.2.0 captures. Chinese pages use the Simplified Chinese app captures; English, Japanese and Korean pages use the English captures. See [image sources and rights](docs/androp-assets.md).
 
 ## Static image and security pipeline
 

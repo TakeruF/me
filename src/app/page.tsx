@@ -20,7 +20,7 @@ const projects = [
     headline: "中国語を、毎日の習慣に。",
     description:
       "HSK単語、クイズ、音声で学ぶ中国語アプリ。学習の記録はデバイスを越えて、いつもの続きから。",
-    platforms: ["Web", "iOS", "Android"],
+    platforms: ["Web", "iOS / Android 2.0.0"],
     url: "https://hanlu.app/about",
     image: "/projects/hanlu.webp",
     alt: "Hanluの学習統計を表示したパソコン、タブレット、スマートフォン",
@@ -46,7 +46,7 @@ const projects = [
     headline: "調べた中国語を、そのまま覚える。",
     description:
       "日本語・簡体字・ピンインからすぐ引ける中国語辞書。意味、発音、例文、HSKレベルを確認し、気になった語はHanluで復習できます。",
-    platforms: ["Web", "iOS", "Android"],
+    platforms: ["Web", "iOS 1.0.4", "Android 1.0.6"],
     url: "https://dict.hanlu.app/about",
     image: "/projects/hanlu-dict.webp",
     alt: "Hanlu Dictを表示するパソコン、タブレット、スマートフォン",
@@ -72,7 +72,7 @@ const projects = [
     headline: "AIの使用量を、ひと目で。",
     description:
       "Claude Code、Codex、Copilot CLIの利用状況を可視化。日々の使用量からレート制限まで、ネイティブアプリで確認。",
-    platforms: ["macOS"],
+    platforms: ["macOS 14+", "1.3.1"],
     url: "/projects/token-meter",
     image: "/projects/token-meter.webp",
     alt: "Token Meterのメニューバーとウィジェットに表示されたClaude CodeとCodexの使用量",
@@ -94,7 +94,7 @@ const projects = [
     headline: "書いて、読んで、日本語をつなぐ。",
     description:
       "手書きとローマ字に対応する日本語キーボード。ふりがな付きの変換候補で、読みを確かめながら入力。オフラインでも使えます。",
-    platforms: ["Android", "iOS"],
+    platforms: ["Android 7.0+", "1.0.0-rc.5"],
     url: "/projects/furigana-keyboard",
     image: "/projects/furigana-pixel-10-pro-v2.png",
     alt: "手書きの日本語とふりがな付き変換候補を表示するFurigana Keyboard",
@@ -116,7 +116,7 @@ const projects = [
     headline: "このアプリは、この言語で。",
     description:
       "Androidのアプリごとに表示言語を設定。標準の言語設定に表示されないアプリも、Shizukuを通じて切り替えられます。",
-    platforms: ["Android 13+", "Shizuku"],
+    platforms: ["Android 13+", "Shizuku", "1.0.6"],
     url: "/projects/per-app-language",
     image: "/projects/per-app-list.webp",
     alt: "Per-App Languageのアプリ一覧と、それぞれに設定された表示言語",
@@ -141,7 +141,8 @@ const projects = [
   "headline": "タブを整えて、ブラウジングを穏やかに。",
   "description": "Androidスマートフォンとタブレット向けのワークスペースブラウザ。スマートフォンでは下部アドレスバー、広い画面ではサイドバーを使い、Space・分割表示・コマンドバーでブラウジングを整理できます。",
   "platforms": [
-    "Android 8.0+"
+    "Android 8.0+",
+    "1.7.1"
   ],
   "url": "/projects/nagi",
   "image": "/projects/nagi-tablet.webp",

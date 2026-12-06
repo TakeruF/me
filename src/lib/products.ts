@@ -100,7 +100,7 @@ export const products: Product[] = [
   "eyebrow": "YOUR MAC. THEIR BUILT-IN SHARE.",
   "headline": "安卓互传も、华为分享も、Macで。",
   "description": "互传联盟と华为分享に正式対応。Macと対応スマートフォン・タブレットの間でファイルを双方向に共有。スマホ側の追加アプリやアカウント登録は不要です。",
-  "platforms": "macOS 14+ · Apple Silicon · 1.3.0",
+  "platforms": "macOS 14+ · Apple Silicon · 1.3.8",
   "primary": {
     "label": "Mac版をダウンロード",
     "href": "https://github.com/TakeruF/androp/releases/latest"
@@ -112,8 +112,8 @@ export const products: Product[] = [
       "internal": true
     },
     {
-      "label": "1.3.0の更新内容",
-      "href": "https://github.com/TakeruF/androp/releases/tag/v1.3.0"
+      "label": "1.3.8の更新内容",
+      "href": "https://github.com/TakeruF/androp/releases/tag/v1.3.8"
     },
     {
       "label": "使い方・トラブル対処",
@@ -139,7 +139,7 @@ export const products: Product[] = [
     },
     {
       "title": "Live Photoも、ファイルとして共有。",
-      "text": "Apple・Android／OPPO・Huaweiの動く写真をローカルで形式変換。対応するOPPOのLive Photo ZIPは.pvtファイルとして受信し、「写真」には自動で取り込みません。"
+      "text": "Apple・Android／OPPO・Huaweiの動く写真をローカルで形式変換。設定で有効にすると、受信した写真・動画・Live Photoを「写真」に自動で追加できます。初期設定はオフです。"
     },
     {
       "title": "华为分享に、正式対応。",
@@ -151,7 +151,7 @@ export const products: Product[] = [
     },
     {
       "title": "受け取ったら、そのままダウンロードへ。",
-      "text": "スマホ側の対応する共有機能でMacを選択。確認が必要な相手は通知またはメニューバーで受信を許可します。初期設定ではダウンロードフォルダに保存し、同名ファイルは連番を付けて保存。自動では開きません。"
+      "text": "スマホ側の共有機能でMacを選び、必要に応じて受信を許可。初期設定ではダウンロードに保存し、同名ファイルには連番を付けます。「写真」への自動取り込みを有効にすると、取り込みに成功したメディアの受信フォルダ内のコピーを削除します。その他のファイルや取り込みに失敗したメディアは残ります。"
     },
     {
       "title": "信頼した相手からは、自動で受信。",
@@ -170,10 +170,10 @@ export const products: Product[] = [
     "DMGを開き、anDropをApplicationsへ移動して起動。Bluetooth・ローカルネットワーク・通知・保存先へのアクセスを必要に応じて許可してください。Apple Silicon・macOS 14以降向けで、Intel版はありません。macOS 14の実機動作は未検証です。",
     "1.3.0のサンドボックス版で、OPPO Pad 4 ProとHuawei Pura 70・HarmonyOS 7との4 MiBファイル往復とハッシュ一致を確認。OPPO Find X9 Proは旧版でテスト済みですが、1.3.0での再試験は未実施です。ほかのメーカー・機種は未検証。対応は地域・OS・機種により異なります。",
     "anDropは华为分享のファイル共有を単独で行えるため、鸿蒙星河互联（Petal）での転送を終えてから終了することをおすすめします。共存は引き続き実験的です。起動中に送受信が失敗すると、終了して再試行するようポップアップで案内します。",
-    "Mac→Huaweiは最大16ファイル・単体4 GiB・合計16 GiB。Huawei→Macは最大16ファイル・単体と合計とも16 MiBです。GiB級の実機転送とHuawei・OPPOへの実機同時送信は未検証です。Google Quick Share・Wi-Fi Directには対応していません。",
+    "1.3.2でHuawei転送の従来のファイル数・容量制限を撤廃。プロトコル・空き容量・相手機器による制約は残り、Huaweiの大量転送とHuawei・OPPOへの実機同時送信は未検証です。Google Quick Share・Wi-Fi Directには対応していません。",
     "相手側の対応する共有機能と「すべての人に公開」を有効にしてください。公開設定は自動で切れることがあります。ゲストWi-Fiや端末間通信を遮断するネットワークでは転送できない場合があります。",
     "表示言語は簡体字中国語・英語。フォルダは先に圧縮し、同名ファイルは別々に送信してください。異なる端末への送信は並行できます。受信はほかの転送と同時には行いません。",
-    "Live Photoの端末側ギャラリーでの認識やHDR/gainmapの保持は未検証です。共有元が静止画だけを渡す場合は、元の写真と動画をペアで書き出してください。URL・テキスト共有には対応していません。",
+    "送信先ギャラリーでのLive Photo認識やHDR/gainmapの保持は端末に依存し、未検証です。元の形式や撮影日時・位置情報を保って送りたい場合は、Finderの「サービス → Send Originals with anDrop」を使用してください。URL・テキスト共有には対応していません。",
     "画面は1.2.0の実際のアプリUIに架空のデータを入れた例です。表示されているすべてのメーカーやPCの互換性を示すものではありません。",
     "GPL-3.0-onlyのオープンソースです。Appleや端末メーカーの公式製品ではありません。"
   ],
@@ -216,7 +216,7 @@ export const products: Product[] = [
   "eyebrow": "A CALMER WORKSPACE FOR THE WEB",
   "headline": "タブを整えて、ブラウジングを穏やかに。",
   "description": "Androidスマートフォンとタブレット向けのワークスペースブラウザ。スマートフォンでは下部アドレスバー、広い画面ではサイドバーを使い、Space・分割表示・コマンドバーでブラウジングを整理できます。",
-  "platforms": "Android 8.0以上 · Google Play",
+  "platforms": "Android 8.0+ · Google Play · 1.7.1",
   "primary": {
     "label": "Google Play",
     "href": "https://play.google.com/store/apps/details?id=com.takeruf.nagi"
@@ -239,7 +239,7 @@ export const products: Product[] = [
     },
     {
       "title": "作業ごとに、Spaceを。",
-      "text": "タブと固定タブをSpaceで整理し、お気に入りはSpaceをまたいで共有。履歴もすぐに開けます。Spaceが不要なときは設定でオフにして、ひとつのタブ一覧で使えます。"
+      "text": "タブと固定タブをSpaceで整理し、閲覧履歴もSpaceごとに管理。お気に入りとブックマークはSpaceをまたいで共有します。Spaceが不要なときは設定でオフにして、ひとつのタブ一覧で使えます。"
     },
     {
       "title": "2つのページを、並べて。",
@@ -247,7 +247,7 @@ export const products: Product[] = [
     },
     {
       "title": "探す・開くを、ひとつのバーで。",
-      "text": "Ctrl / Command + LでURL、検索、タブ、履歴、Space、コマンドへ。設定から候補の種類ごとに表示・非表示を選べます。コマンドを隠してもキーボードショートカットは使えます。ChatGPTへの質問はWebサイトを開く方式です。"
+      "text": "Ctrl / Command + LでURL、検索、タブ、履歴、Space、コマンドへ。検索エンジンを選び、独自のエンジンも追加できます。質問はChatGPTなどのWebサイトで開きます。コピー内容の候補は、自分で表示操作をするまで隠れています。"
     },
     {
       "title": "見やすさも、好みに合わせて。",
@@ -279,7 +279,7 @@ export const products: Product[] = [
     }
   ],
   "notes": [
-    "2026年11月19日、1.4.1をGoogle Playで配信開始。スマートフォンの操作画面とキーボード表示時の改善に加え、アップデート時にカスタム設定が失われる問題を修正しました。",
+    "Google Play公開版は1.7.1（2026年12月6日確認）。コピーしたリンク・テキストの候補、スマートフォンのお気に入り・固定タブの操作改善に加え、スクロール時の引っかかりを改善しました。",
     "Google Playからインストール・更新します。今後の公式配布先はGoogle Playのみです。",
     "旧GitHub／Webサイト版とは署名が異なるため、上書き移行できない場合があります。アンインストールすると端末内のタブ・ブックマーク・設定・サイトデータが削除されます。",
     "GitHubはソースコードと更新履歴の公開先です。新しいAPKの配布は行いません。",
@@ -305,7 +305,7 @@ export const products: Product[] = [
   "eyebrow": "SAME APP. NEXT WINDOW.",
   "headline": "同じアプリの、次のウィンドウへ。",
   "description": "Wordの文書をいくつも開いているときも、Option + Tabで次のウィンドウへ。いま使っているアプリの中だけを切り替える、macOSの小さなメニューバーアプリです。",
-  "platforms": "macOS 13+ · Apple Silicon / Intel",
+  "platforms": "macOS 13+ · Apple Silicon / Intel · 1.2.1",
   "primary": {
     "label": "Mac版をダウンロード",
     "href": "https://github.com/TakeruF/inapp-alt-tab/releases/latest"
@@ -333,9 +333,9 @@ export const products: Product[] = [
   "notes": [
     "macOS 13以降に対応。Universal版をApplicationsフォルダに移し、システム設定の「プライバシーとセキュリティ → アクセシビリティ」で許可してください。",
     "日本語・英語・中国語（簡体字 / 繁体字）・韓国語に対応。macOSの優先言語とアプリごとの言語設定に従います。",
-    "配布版はアドホック署名で、公証されていません。初回起動時に「プライバシーとセキュリティ」で許可が必要になる場合があります。",
+    "配布版はDeveloper ID署名・Apple公証済みです。ZIPを展開してApplicationsへ移動してください。古いアドホック署名版から更新する場合は、アクセシビリティの許可を登録し直す必要がある場合があります。",
     "アプリ内のタブは対象外です。切り替え可能なウィンドウが1つ以下なら何もせず、モーダルダイアログやシートが開いている間は切り替えを停止します。",
-    "AltTabなど、Option + Tabを使う他のアプリと競合する場合は、そちらのショートカットを変更してください。Intelでの実行、別のSpace・フルスクリーンのウィンドウ切り替えは未検証です。"
+    "別のSpaceやフルスクリーンのウィンドウにも、全画面を保ったまま切り替えられます。Intelでの実行、複数モニター、Split Viewは未検証です。AltTabなどと競合する場合は、そちらのOption + Tab設定を変更してください。"
   ],
   "image": {
     "src": "/projects/inapp-alt-tab.webp",
@@ -528,7 +528,7 @@ export const products: Product[] = [
     headline: "中国語を、毎日の習慣に。",
     description:
       "HSKの単語、クイズ、音声、学習の記録。ひとつずつ身につけながら、パソコンでもスマートフォンでも、いつもの続きから学べます。",
-    platforms: "Web · iOS · Android",
+    platforms: "Web · iOS / Android 2.0.0",
     primary: { label: "Hanlu で学ぶ", href: "https://hanlu.app/learn" },
     links: [
       {
@@ -544,11 +544,11 @@ export const products: Product[] = [
     features: [
       {
         title: "覚える言葉を、見つける。",
-        text: "HSKの単語リストから、今のレベルに合った学習を。意味と発音を確認しながら進められます。",
+        text: "HSK 3.0に準拠した1〜6級・上級の単語を、ピンイン・例文・音声と一緒に学習。ダウンロードした単語データはオフラインでも使えます。",
       },
       {
         title: "覚えたつもりを、確かめる。",
-        text: "クイズや音声で復習し、単語を読む・聞く体験を日々の学習に取り入れます。",
+        text: "4択・タイピング・リスニングで復習。間違えた単語を自動でマークし、苦手な語に集中できます。単語・例文の音声は再生速度も調整できます。",
       },
       {
         title: "端末が変わっても、続きから。",
@@ -577,7 +577,7 @@ export const products: Product[] = [
     headline: "調べた中国語を、そのまま覚える。",
     description:
       "日本語・簡体字・ピンインからすぐ引ける中国語辞書。意味、発音、例文、HSKレベルをひとつの画面で確かめ、気になった語はHanluで復習できます。",
-    platforms: "Web · iOS · Android",
+    platforms: "Web · iOS 1.0.4 · Android 1.0.6",
     primary: { label: "Hanlu Dictを引く", href: "https://dict.hanlu.app" },
     links: [
       {
@@ -628,7 +628,7 @@ export const products: Product[] = [
     headline: "書いて、読んで、日本語をつなぐ。",
     description:
       "手書きとローマ字で入力できる日本語キーボード。ふりがな付きの変換候補から、読みを確かめながら言葉を選べます。",
-    platforms: "Android · iOS",
+    platforms: "Android 7.0+ · 1.0.0-rc.5",
     primary: {
       label: "Android版をダウンロード",
       href: "https://downloads.takeruf.com/furigana-keyboard/1.0.0-rc.5.apk",
@@ -676,12 +676,13 @@ export const products: Product[] = [
     headline: "このアプリは、この言語で。",
     description:
       "端末全体の言語を変えずに、アプリごとの表示言語を設定するAndroidユーティリティ。標準の「アプリの言語」に出てこないアプリも選べます。",
-    platforms: "Android 13+ · Shizuku · Google Play",
+    platforms: "Android 13+ · Shizuku · 1.0.6 · Google Play",
     primary: {
       label: "Google Play",
       href: "https://play.google.com/store/apps/details?id=com.takeruf.perapplocale",
     },
     links: [
+      { label: "ShizuStore", href: "https://shizustore.com/apps/android-perapp-language-selector" },
       {
         label: "GitHub APK",
         href: "https://github.com/TakeruF/android-perapp-language-selector/releases/latest",
@@ -707,7 +708,7 @@ export const products: Product[] = [
       },
       {
         title: "必要な処理は、端末の中で。",
-        text: "アプリ一覧や設定の処理は端末内で完結。インターネット権限を持たず、広告・解析SDKも含みません。",
+        text: "アプリ一覧や設定の処理は端末内で完結。インターネット権限を持たず、広告・解析SDKも含みません。設定済み・未設定・割り当て言語で一覧を絞り込めます。",
       },
     ],
     notes: [
@@ -770,7 +771,7 @@ export const products: Product[] = [
     headline: "意味の、その先まで。",
     description:
       "中国語・日本語の言葉を、例文や使い方と一緒に調べるAI辞書。自分のAIプロバイダーを選び、学習リストやクイズにつなげられます。",
-    platforms: "Web · Android / Beta",
+    platforms: "Web · Android 7.0+ · 0.4.0 / Beta",
     primary: { label: "AI Dict を開く", href: "https://aidict.me" },
     links: [
       {
@@ -816,7 +817,7 @@ export const products: Product[] = [
     headline: "AIの使用量を、ひと目で。",
     description:
       "Claude Code、Codex、Copilot CLIの利用状況をメニューバーとウィジェットに。作業の流れを止めずに、使用量と残り枠を確認するmacOSアプリです。",
-    platforms: "macOS 14+ · Apple Silicon / Intel",
+    platforms: "macOS 14+ · Apple Silicon / Intel · 1.3.1",
     primary: {
       label: "最新版をダウンロード",
       href: "https://github.com/TakeruF/token_meter/releases/latest",
@@ -829,7 +830,7 @@ export const products: Product[] = [
     features: [
       {
         title: "視線のすぐ先に、使用状況。",
-        text: "メニューバーの表示と複数サイズのウィジェットから、日々の利用状況をすばやく確認できます。",
+        text: "プロバイダーごとにメニューバーとポップオーバーへの表示を選択。非表示でも集計は続き、ダッシュボードとウィジェットでは有効なすべてのプロバイダーを確認できます。",
       },
       {
         title: "気になったら、詳しく。",
@@ -842,7 +843,7 @@ export const products: Product[] = [
     ],
     notes: [
       "現在のサポート対象はmacOSです。Windows版の開発・配布は停止しています。",
-      "履歴はローカルで集計します。Claudeの残量取得は、設定で有効にした場合に限り公式の使用量エンドポイントへアクセスします。",
+      "履歴はローカルで集計します。Claudeの残量取得は任意です。1.3.1ではClaudeを無効にするとログ監視と使用量確認のための認証情報の読み取りも停止します。",
       "日本語・English・中文・한국어に対応しています。",
     ],
     image: {
