@@ -817,7 +817,7 @@ export const products: Product[] = [
     headline: "AIの使用量を、ひと目で。",
     description:
       "Claude Code、Codex、Copilot CLIの利用状況をメニューバーとウィジェットに。作業の流れを止めずに、使用量と残り枠を確認するmacOSアプリです。",
-    platforms: "macOS 14+ · Apple Silicon / Intel · 1.3.1",
+    platforms: "macOS 14+ · Apple Silicon / Intel · 1.3.2",
     primary: {
       label: "最新版をダウンロード",
       href: "https://github.com/TakeruF/token_meter/releases/latest",
@@ -843,7 +843,7 @@ export const products: Product[] = [
     ],
     notes: [
       "現在のサポート対象はmacOSです。Windows版の開発・配布は停止しています。",
-      "履歴はローカルで集計します。Claudeの残量取得は任意です。1.3.1ではClaudeを無効にするとログ監視と使用量確認のための認証情報の読み取りも停止します。",
+      "履歴はローカルで集計します。Claudeの残量取得は任意です。Codexの利用枠リセット後は、最新情報の更新待ちであることを表示します。",
       "日本語・English・中文・한국어に対応しています。",
     ],
     image: {
