@@ -14,6 +14,100 @@ import {
 const projects = [
   {
     number: "01",
+    name: "Nagi",
+    kind: "ANDROID WORKSPACE BROWSER",
+    theme: "token",
+    headline: "タブを整えて、ブラウジングを穏やかに。",
+    description:
+      "Androidスマートフォンとタブレット向けのワークスペースブラウザ。スマートフォンでは下部アドレスバー、広い画面ではサイドバーを使い、Space・分割表示・コマンドバーでブラウジングを整理できます。",
+    platforms: ["Android 8.0+", "1.7.1"],
+    url: "/projects/nagi",
+    image: "/projects/nagi-tablet.webp",
+    alt: "タブレットで2つのページを並べて表示するNagi",
+    width: 2560,
+    height: 1440,
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.takeruf.nagi",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/TakeruF/android-tab-browser",
+      },
+    ],
+  },
+  {
+    number: "02",
+    name: "Per-App Language",
+    kind: "ANDROID UTILITY",
+    theme: "language",
+    headline: "このアプリは、この言語で。",
+    description:
+      "Androidのアプリごとに表示言語を設定。標準の言語設定に表示されないアプリも、Shizukuを通じて切り替えられます。",
+    platforms: ["Android 13+", "Shizuku", "1.0.6"],
+    url: "/projects/per-app-language",
+    image: "/projects/per-app-list.webp",
+    alt: "Per-App Languageのアプリ一覧と、それぞれに設定された表示言語",
+    width: 538,
+    height: 1200,
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.takeruf.perapplocale",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/TakeruF/android-perapp-language-selector",
+      },
+    ],
+  },
+  {
+    number: "03",
+    name: "anDrop",
+    kind: "MAC FILE SHARING",
+    theme: "token",
+    headline: "安卓互传も、华为分享も、Macで。",
+    description:
+      "互传联盟と华为分享に正式対応。Macと対応スマートフォン・タブレットの間でファイルを双方向に共有。スマホ側の追加アプリやアカウント登録は不要です。",
+    platforms: ["macOS 14+", "Apple Silicon", "1.3.8"],
+    url: "/projects/androp",
+    image: `/projects/androp-120-recipients-${currentLocale() === "zh" ? "zh" : "en"}.webp`,
+    alt: "華為端末も表示するanDropの送信先選択画面。",
+    width: 920,
+    height: currentLocale() === "zh" ? 756 : 816,
+    links: [
+      {
+        label: "Download",
+        url: "https://github.com/TakeruF/androp/releases/latest",
+      },
+      { label: "GitHub", url: "https://github.com/TakeruF/androp" },
+    ],
+  },
+  {
+    number: "04",
+    name: "Token Meter",
+    kind: "DEVELOPER TOOL",
+    theme: "token",
+    headline: "AIの使用量を、ひと目で。",
+    description:
+      "Claude Code、Codex、Copilot CLIの利用状況を可視化。日々の使用量からレート制限まで、ネイティブアプリで確認。",
+    platforms: ["macOS 14+", "1.3.1"],
+    url: "/projects/token-meter",
+    image: "/projects/token-meter.webp",
+    alt: "Token Meterのメニューバーとウィジェットに表示されたClaude CodeとCodexの使用量",
+    width: 2880,
+    height: 1800,
+    links: [
+      {
+        label: "Download",
+        url: "https://github.com/TakeruF/token_meter/releases/latest",
+      },
+      { label: "GitHub", url: "https://github.com/TakeruF/token_meter" },
+    ],
+  },
+  {
+    number: "05",
     name: "Hanlu",
     kind: "LANGUAGE LEARNING",
     theme: "hanlu",
@@ -39,7 +133,7 @@ const projects = [
     ],
   },
   {
-    number: "02",
+    number: "06",
     name: "Hanlu Dict",
     kind: "CHINESE DICTIONARY",
     theme: "dict",
@@ -64,102 +158,6 @@ const projects = [
       },
     ],
   },
-  {
-    number: "03",
-    name: "Token Meter",
-    kind: "DEVELOPER TOOL",
-    theme: "token",
-    headline: "AIの使用量を、ひと目で。",
-    description:
-      "Claude Code、Codex、Copilot CLIの利用状況を可視化。日々の使用量からレート制限まで、ネイティブアプリで確認。",
-    platforms: ["macOS 14+", "1.3.1"],
-    url: "/projects/token-meter",
-    image: "/projects/token-meter.webp",
-    alt: "Token Meterのメニューバーとウィジェットに表示されたClaude CodeとCodexの使用量",
-    width: 2880,
-    height: 1800,
-    links: [
-      {
-        label: "Download",
-        url: "https://github.com/TakeruF/token_meter/releases/latest",
-      },
-      { label: "GitHub", url: "https://github.com/TakeruF/token_meter" },
-    ],
-  },
-  {
-    number: "04",
-    name: "Furigana Keyboard",
-    kind: "JAPANESE INPUT",
-    theme: "furigana",
-    headline: "書いて、読んで、日本語をつなぐ。",
-    description:
-      "手書きとローマ字に対応する日本語キーボード。ふりがな付きの変換候補で、読みを確かめながら入力。オフラインでも使えます。",
-    platforms: ["Android 7.0+", "1.0.0-rc.5"],
-    url: "/projects/furigana-keyboard",
-    image: "/projects/furigana-pixel-10-pro-v2.png",
-    alt: "手書きの日本語とふりがな付き変換候補を表示するFurigana Keyboard",
-    width: 512,
-    height: 1080,
-    links: [
-      {
-        label: "Android download",
-        url: "https://downloads.takeruf.com/furigana-keyboard/1.0.0-rc.5.apk",
-      },
-      { label: "GitHub", url: "https://github.com/TakeruF/furigana_keyboard" },
-    ],
-  },
-  {
-    number: "05",
-    name: "Per-App Language",
-    kind: "ANDROID UTILITY",
-    theme: "language",
-    headline: "このアプリは、この言語で。",
-    description:
-      "Androidのアプリごとに表示言語を設定。標準の言語設定に表示されないアプリも、Shizukuを通じて切り替えられます。",
-    platforms: ["Android 13+", "Shizuku", "1.0.6"],
-    url: "/projects/per-app-language",
-    image: "/projects/per-app-list.webp",
-    alt: "Per-App Languageのアプリ一覧と、それぞれに設定された表示言語",
-    width: 538,
-    height: 1200,
-    links: [
-      {
-        label: "Google Play",
-        url: "https://play.google.com/store/apps/details?id=com.takeruf.perapplocale",
-      },
-      {
-        label: "GitHub",
-        url: "https://github.com/TakeruF/android-perapp-language-selector",
-      },
-    ],
-  },
-  {
-  "number": "06",
-  "name": "Nagi",
-  "kind": "ANDROID WORKSPACE BROWSER",
-  "theme": "token",
-  "headline": "タブを整えて、ブラウジングを穏やかに。",
-  "description": "Androidスマートフォンとタブレット向けのワークスペースブラウザ。スマートフォンでは下部アドレスバー、広い画面ではサイドバーを使い、Space・分割表示・コマンドバーでブラウジングを整理できます。",
-  "platforms": [
-    "Android 8.0+",
-    "1.7.1"
-  ],
-  "url": "/projects/nagi",
-  "image": "/projects/nagi-tablet.webp",
-  "alt": "タブレットで2つのページを並べて表示するNagi",
-  "width": 2560,
-  "height": 1440,
-  "links": [
-    {
-      "label": "Google Play",
-      "url": "https://play.google.com/store/apps/details?id=com.takeruf.nagi"
-    },
-    {
-      "label": "GitHub",
-      "url": "https://github.com/TakeruF/android-tab-browser"
-    }
-  ]
-},
 ];
 
 const openSource = [
@@ -295,7 +293,7 @@ export default function Page() {
               </h2>
             </div>
             <span className="section-note">
-              5 products, a little less friction.
+              6 products, a little less friction.
             </span>
           </div>
           <div className="project-grid">

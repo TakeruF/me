@@ -19,7 +19,7 @@ for (const [, href] of llms.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g)) {
  assert.ok(existsSync(htmlFile), `llms.txt: missing destination ${href}`);
  assert.ok(read(htmlFile).includes(`rel="canonical" href="${href}"`), `llms.txt: canonical destination ${href}`);
 }
-const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.3.1', '1.7.1', '1.0.0-rc.5'].every(version => html.includes(version));
+const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.3.1', '1.7.1', '1.3.8'].every(version => html.includes(version));
 
 // Check the deployable files, including scripts added by Next and standalone pages.
 function verifyScriptPolicies(directory) {
