@@ -250,13 +250,20 @@ h2 {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 60px 30px;
 }
-.project { container-type: inline-size; }
-.project-visual {
-  color: #17201e;
+.project {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
+}
+.project-visual {
+  color: #17201e;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  flex-shrink: 0;
   aspect-ratio: 1.2;
   overflow: hidden;
   position: relative;
@@ -309,19 +316,12 @@ h2 {
   background: #17201e;
   color: white;
 }
-/* Let landscape previews determine card height so captions cannot be clipped. */
-.project-visual:has(> .desktop-screenshot) {
-  display: grid;
-  grid-template-rows: auto auto auto;
-  aspect-ratio: auto;
-  gap: 16px;
-}
-.project-visual:has(> .desktop-screenshot) .visual-bottomline {
-  margin-top: 0;
-}
+/* Keep every preview the same size while fitting the complete screenshot. */
 .desktop-screenshot {
   width: 100%;
-  height: auto;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
   display: block;
   margin: 0;
   mix-blend-mode: multiply;
@@ -333,7 +333,6 @@ h2 {
 .visual-bottomline {
   position: relative;
   z-index: 2;
-  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -347,8 +346,9 @@ h2 {
   letter-spacing: -0.025em;
 }
 .phone-composition {
-  position: absolute;
-  inset: 75px 0 65px;
+  position: relative;
+  min-height: 0;
+  height: 100%;
   display: flex;
   align-items: center;
 }
@@ -408,6 +408,9 @@ h2 {
   line-height: 1.5;
 }
 .project-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding-top: 23px;
 }
 .project-title-row {
@@ -447,7 +450,8 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 22px;
-  margin-top: 19px;
+  margin-top: auto;
+  padding-top: 19px;
 }
 .project-links a,
 .text-link {
@@ -813,9 +817,6 @@ h2 {
   }
   .project-language .visual-type {
     font-size: 7.5vw;
-  }
-  .phone-composition {
-    top: 63px;
   }
   .project-info {
     padding-top: 19px;
@@ -2360,18 +2361,7 @@ html[lang="ko"] body { font-family: var(--font-body), "Apple SD Gothic Neo", "Ma
 
 /* Compact cards give the app preview its own space, clear of both captions. */
 @container (max-width: 520px) {
-  .project-furigana .project-visual,
-  .project-language .project-visual {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 16px;
-    aspect-ratio: 1 / 1.15;
-  }
   .phone-composition {
-    position: relative;
-    inset: auto;
-    min-height: 0;
-    height: 100%;
     justify-content: center;
     padding-inline: 20px;
   }
