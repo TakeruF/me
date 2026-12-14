@@ -1,14 +1,14 @@
 # Product content sources
 
-Checked on **2026-12-06 (JST)**. These are public distribution observations, not local source version numbers or fresh device tests. Keep homepage badges, `products.ts`, story facts, translations and export checks in step when refreshing versions.
+Checked on **2026-12-06 (JST)** unless noted. Versions come from public distribution channels unless a source build is specified. Keep homepage badges, `products.ts`, story facts, translations and export checks in step when refreshing versions.
 
-| Product | Observed public version | Source |
+| Product | Version | Source |
 | --- | --- | --- |
 | anDrop | 1.3.8 | [Published release](https://github.com/TakeruF/androp/releases/tag/v1.3.8), [tagged manual](https://github.com/TakeruF/androp/blob/v1.3.8/README.en.md) |
 | Nagi | Android 1.7.1 | [Google Play](https://play.google.com/store/apps/details?id=com.takeruf.nagi&hl=en) |
 | Token Meter | 1.3.1 | [Published release](https://github.com/TakeruF/token_meter/releases/tag/v1.3.1) |
 | InApp Alt Tab | 1.2.1 | [Published release](https://github.com/TakeruF/inapp-alt-tab/releases/tag/v1.2.1) |
-| Per-App Language | Android 1.0.6 | [Google Play](https://play.google.com/store/apps/details?id=com.takeruf.perapplocale&hl=en), [release](https://github.com/TakeruF/android-perapp-language-selector/releases/tag/v1.0.6%2B10), [distribution policy](https://github.com/TakeruF/android-perapp-language-selector#download) |
+| Per-App Language | Android 1.1.0 (source, 2026-12-14) | [Build 11](https://github.com/TakeruF/android-perapp-language-selector/blob/836f0a3225d6fc2f2193e948a5bb5e216cd24d1e/app/build.gradle.kts), [features and distribution](https://github.com/TakeruF/android-perapp-language-selector/blob/836f0a3225d6fc2f2193e948a5bb5e216cd24d1e/README.md). The supplied screenshots show the debug build. |
 | Hanlu | iOS / Android 2.0.0 | [App Store](https://apps.apple.com/jp/app/hanlu/id6760371605), [Google Play](https://play.google.com/store/apps/details?id=com.hanlu.app&hl=en), [current features](https://hanlu.app/about) |
 | Hanlu Dict | iOS 1.0.4 / Android 1.0.6 | [App Store](https://apps.apple.com/jp/app/hanlu-dict/id6776096856), [Google Play](https://play.google.com/store/apps/details?id=com.hanlu.dict&hl=en), [official links](https://dict.hanlu.app/about) |
 | Furigana Keyboard | Android 1.0.0-rc.5 (prerelease) | [Published release candidate](https://github.com/TakeruF/furigana_keyboard/releases/tag/v1.0.0-rc.5) |

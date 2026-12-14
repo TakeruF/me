@@ -369,7 +369,15 @@ h2 {
   transform: translateY(-8px) rotate(2deg);
 }
 .figma-phone-render-language {
-  width: 36%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: auto;
+  right: 11%;
+  border-radius: 16% / 7.34%;
+  box-shadow:
+    0 0 0 0.95cqw #101013,
+    0 0 0 1.2cqw #c8c2bb,
+    0 0 0 1.35cqw #68696d;
   transform: rotate(-7deg);
 }
 .project-visual:hover .figma-phone-render-language {

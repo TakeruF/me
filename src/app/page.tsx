@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/site-chrome";
 import { currentLocale, localize, t } from "@/lib/i18n";
+import { perAppList } from "@/lib/products";
 import Link from "next/link";
 import Image from "@/components/responsive-image";
 import {
@@ -44,13 +45,13 @@ const projects = [
     theme: "language",
     headline: "このアプリは、この言語で。",
     description:
-      "Androidのアプリごとに表示言語を設定。標準の言語設定に表示されないアプリも、Shizukuを通じて切り替えられます。",
+      "Androidの設定に出てこないアプリも、Shizukuで個別に言語を変更。機種変更のときは、言語設定をまとめて引き継げます。",
     platforms: ["Android 13+", "Shizuku", "1.1.0"],
     url: "/projects/per-app-language",
-    image: "/projects/per-app-list.webp",
+    image: perAppList.src,
     alt: "Per-App Languageのアプリ一覧と、それぞれに設定された表示言語",
-    width: 538,
-    height: 1200,
+    width: perAppList.width,
+    height: perAppList.height,
     links: [
       {
         label: "Google Play",
@@ -346,10 +347,10 @@ export default function Page() {
                       ) : (
                         <Image
                           className="figma-phone-render figma-phone-render-language"
-                          src="/projects/per-app-pixel-10-pro.png"
+                          src={project.image}
                           alt={project.alt}
-                          width={512}
-                          height={1080}
+                          width={project.width}
+                          height={project.height}
                           sizes="(max-width: 760px) 55vw, 26vw"
                           loading="lazy"
                         />

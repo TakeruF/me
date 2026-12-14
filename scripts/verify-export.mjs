@@ -132,9 +132,19 @@ for (const locale of locales) {
   assert.ok(html.includes(version), `${locale}/${slug} published version ${version}`);
  }
  assert.ok(inapp.includes('Developer ID'), `${locale} InApp signed distribution`);
- assert.ok(homeVersions(read(`out/${locale}/index.html`)), `${locale} homepage app versions`);
+ const home = read(`out/${locale}/index.html`);
+ assert.ok(homeVersions(home), `${locale} homepage app versions`);
  const perApp = read(`out/${locale}/projects/per-app-language.html`);
  assert.ok(perApp.includes('https://shizustore.com/apps/android-perapp-language-selector'), `${locale} ShizuStore distribution`);
+ const perAppLanguage = locale === 'zh' ? 'zh' : 'en';
+ assert.ok(home.match(/<img [^>]*?src="[^"]*?per-app-110-list-(en|zh)\b/)?.[1] === perAppLanguage,
+  `${locale} Per-App Language homepage image`);
+ const shots = [...perApp.matchAll(/<img [^>]*?src="[^"]*?per-app-110-([a-z]+)-(en|zh)\b/g)];
+ assert.deepEqual(shots.map(([, scene, lang]) => [scene, lang]),
+  ['list', 'picker', 'filter', 'backup', 'setup', 'help'].map(scene => [scene, perAppLanguage]),
+  `${locale} Per-App Language gallery`);
+ const languageCount = { ja: '25言語', en: '25 languages', zh: '25 种语言', ko: '25개 언어' };
+ assert.ok(perApp.includes('JSON') && perApp.includes(languageCount[locale]), `${locale} backup and interface languages`);
  const token = read(`out/${locale}/projects/token-meter.html`);
  assert.equal((token.match(/class="screen-slide /g)||[]).length,3);
  assert.equal((token.match(/class="story-section /g)||[]).length,6);

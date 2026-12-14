@@ -92,6 +92,20 @@ const andropScreenshots = {
   }
 }[currentLocale() === "zh" ? "zh" : "en"];
 
+function perAppScreenshot(scene: string, caption: string) {
+  const language = currentLocale() === "zh" ? "zh" : "en";
+  return {
+    src: `/projects/per-app-110-${scene}-${language}.webp`,
+    width: 1080,
+    height: 2354,
+    portrait: true,
+    alt: caption,
+    caption,
+  };
+}
+
+export const perAppList = perAppScreenshot("list", "アプリごとの表示言語を一覧で確認");
+
 export const products: Product[] = [
 {
   "slug": "androp",
@@ -675,7 +689,7 @@ export const products: Product[] = [
     eyebrow: "YOUR APPS. YOUR LANGUAGES.",
     headline: "このアプリは、この言語で。",
     description:
-      "端末全体の言語を変えずに、アプリごとの表示言語を設定するAndroidユーティリティ。標準の「アプリの言語」に出てこないアプリも選べます。",
+      "端末の言語はそのままに、Androidアプリごとに表示言語を選べます。言語別にアプリを探したり、設定をJSONに保存して新しい端末で復元したりできます。",
     platforms: "Android 13+ · Shizuku · 1.1.0 · Google Play",
     primary: {
       label: "Google Play",
@@ -716,13 +730,15 @@ export const products: Product[] = [
       "アプリ自体に存在しない翻訳を追加するものではありません。",
       "Shizukuの許可は利用者が管理し、いつでも取り消せます。",
     ],
-    image: {
-      src: "/projects/per-app-list.webp",
-      alt: "アプリ一覧とそれぞれに設定された言語",
-      width: 538,
-      height: 1200,
-      portrait: true,
-    },
+    image: perAppList,
+    gallery: [
+      perAppList,
+      perAppScreenshot("picker", "アプリの対応言語を確認して、言語と地域を選択"),
+      perAppScreenshot("filter", "英語に設定したアプリだけを表示"),
+      perAppScreenshot("backup", "言語設定をJSONに保存・復元"),
+      perAppScreenshot("setup", "Shizukuのセットアップガイド"),
+      perAppScreenshot("help", "できること・できないことのヘルプ"),
+    ],
     motif: "Aa / あ",
     visualLabel: "A LANGUAGE FOR EVERY APP.",
     tone: "blue",
