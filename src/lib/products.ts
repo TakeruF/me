@@ -676,7 +676,7 @@ export const products: Product[] = [
     headline: "このアプリは、この言語で。",
     description:
       "端末全体の言語を変えずに、アプリごとの表示言語を設定するAndroidユーティリティ。標準の「アプリの言語」に出てこないアプリも選べます。",
-    platforms: "Android 13+ · Shizuku · 1.0.6 · Google Play",
+    platforms: "Android 13+ · Shizuku · 1.1.0 · Google Play",
     primary: {
       label: "Google Play",
       href: "https://play.google.com/store/apps/details?id=com.takeruf.perapplocale",

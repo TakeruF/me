@@ -19,7 +19,7 @@ for (const [, href] of llms.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g)) {
  assert.ok(existsSync(htmlFile), `llms.txt: missing destination ${href}`);
  assert.ok(read(htmlFile).includes(`rel="canonical" href="${href}"`), `llms.txt: canonical destination ${href}`);
 }
-const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.3.2', '1.7.1', '1.3.8'].every(version => html.includes(version));
+const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.1.0', '1.3.2', '1.7.1', '1.3.8'].every(version => html.includes(version));
 
 // Check the deployable files, including scripts added by Next and standalone pages.
 function verifyScriptPolicies(directory) {
@@ -124,7 +124,7 @@ for (const locale of locales) {
  assert.ok(read('out/sitemap.xml').includes(`https://takeruf.com/${locale}/projects/inapp-alt-tab`));
  const publishedVersions = {
   'androp': '1.3.8', 'nagi': '1.7.1', 'token-meter': '1.3.2',
-  'inapp-alt-tab': '1.2.1', 'per-app-language': '1.0.6',
+  'inapp-alt-tab': '1.2.1', 'per-app-language': '1.1.0',
   'furigana-keyboard': '1.0.0-rc.5', 'ai-dict': '0.4.0',
  };
  for (const [slug, version] of Object.entries(publishedVersions)) {
@@ -202,6 +202,7 @@ for (const locale of locales) {
   assert.ok(html.includes(`href="https://takeruf.com/${locale}${route}"`), `${locale}${route} canonical`);
   for (const language of locales) assert.ok(html.includes(`href="/${language}${route}"`), `${route} switch to ${language}`);
   assert.ok(html.includes(`href="/${locale}/projects/per-app-language"`), `${route} links back to the product page`);
+  assert.ok(html.includes('JSON') && html.includes('mailto:support@takeruf.com'), `${locale} backup policy and support`);
   assert.ok(html.includes(policyIntro[locale]), `${locale}${route} localized app policy content`);
   assert.ok(html.includes('href="mailto:me@takeruf.com"'), `${locale}${route} footer contact`);
  }

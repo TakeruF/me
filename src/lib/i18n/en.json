@@ -1,4 +1,8 @@
 {
+  "機種変更とバックアップ": "Backups and device transfers",
+  "アプリごとの言語設定をJSONに保存し、新しい端末でまとめて復元できます。未インストールのアプリは、インストール後に再試行できます。": "Back up per-app languages to JSON and restore them together on a new device. For missing apps, retry after installation.",
+  "Per-App Languageの画面は25言語に対応しています。ほかのアプリには、この25言語以外の言語も指定できます。": "Per-App Language’s own interface is available in 25 languages. You can choose from more languages when setting up other apps.",
+  "端末を再起動しても設定は残ります。ほかのアプリの言語を変更する際にShizukuが停止していれば、起動してください。": "Settings survive reboots. If Shizuku has stopped, start it before changing other apps’ languages.",
   "次のセッション、レース結果、ランキング、ドライバーとチームの情報。F1ファンのために作った、HarmonyOSのネイティブアプリです。": "A native HarmonyOS app for F1 fans, with upcoming sessions, race results, standings, and driver and team information.",
   "HSKの単語、クイズ、音声、学習の記録。ひとつずつ身につけながら、パソコンでもスマートフォンでも、いつもの続きから学べます。": "Learn Chinese with HSK vocabulary, quizzes, audio and progress tracking. Build your knowledge step by step and pick up where you left off on desktop or mobile.",
   "日本語・簡体字・ピンインからすぐ引ける中国語辞書。意味、発音、例文、HSKレベルをひとつの画面で確かめ、気になった語はHanluで復習できます。": "A Chinese dictionary searchable in Japanese, Simplified Chinese and pinyin. Check definitions, pronunciation, examples and HSK levels in one place, then review words in Hanlu.",

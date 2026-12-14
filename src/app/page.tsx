@@ -45,7 +45,7 @@ const projects = [
     headline: "このアプリは、この言語で。",
     description:
       "Androidのアプリごとに表示言語を設定。標準の言語設定に表示されないアプリも、Shizukuを通じて切り替えられます。",
-    platforms: ["Android 13+", "Shizuku", "1.0.6"],
+    platforms: ["Android 13+", "Shizuku", "1.1.0"],
     url: "/projects/per-app-language",
     image: "/projects/per-app-list.webp",
     alt: "Per-App Languageのアプリ一覧と、それぞれに設定された表示言語",
