@@ -37,9 +37,9 @@
     ],
     "sections": [
       {
-        "title": "3つのAIを、同じ場所で。",
+        "title": "6つのAIを、同じ場所で。",
         "paragraphs": [
-          "Claude CodeとCodexを並べて表示。GitHub Copilot CLIにも対応します（トークン数のみの集計、デフォルトはオフ）。使うプロバイダーだけを選べます。"
+          "Claude CodeとCodexを並べて表示。GitHub Copilot CLI、Antigravity CLI、Kimi Code CLI、ZCodeにも対応します（いずれもデフォルトはオフ。Antigravity CLIは残り枠も表示、ほかはトークン数のみの集計）。使うプロバイダーだけを選べます。"
         ],
         "image": {
           "src": "/projects/token-meter-providers.webp",

@@ -832,7 +832,7 @@ export const products: Product[] = [
     eyebrow: "STAY IN YOUR FLOW",
     headline: "AIの使用量を、ひと目で。",
     description:
-      "Claude Code、Codex、Copilot CLIの利用状況をメニューバーとウィジェットに。作業の流れを止めずに、使用量と残り枠を確認するmacOSアプリです。",
+      "Claude Code、Codex、Copilot CLI、Antigravity CLI、Kimi Code CLI、ZCodeの利用状況をメニューバーとウィジェットに。作業の流れを止めずに、使用量と残り枠を確認するmacOSアプリです。",
     platforms: "macOS 14+ · Apple Silicon / Intel · 1.4.0",
     primary: {
       label: "最新版をダウンロード",

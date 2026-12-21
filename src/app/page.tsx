@@ -92,7 +92,7 @@ const projects = [
     theme: "token",
     headline: "AIの使用量を、ひと目で。",
     description:
-      "Claude Code、Codex、Copilot CLIの利用状況を可視化。日々の使用量からレート制限まで、ネイティブアプリで確認。",
+      "Claude Code、Codex、Copilot CLI、Antigravity CLI、Kimi Code CLI、ZCodeの利用状況を可視化。日々の使用量からレート制限まで、ネイティブアプリで確認。",
     platforms: ["macOS 14+", "1.4.0"],
     url: "/projects/token-meter",
     image: "/projects/token-meter.webp",
