@@ -15,8 +15,8 @@ Token Meter는 Claude Code, Codex, Copilot CLI, Antigravity CLI, Kimi Code CLI, 
 
 프롬프트 본문과 응답 본문은 저장하지 않습니다. OAuth 액세스 토큰과 키체인의 원본 데이터를 로그,
 UserDefaults, SQLite, 애널리틱스, 크래시 리포트, 평문 파일에 저장하지 않습니다.
-키체인 확인을 줄이기 위해 액세스 토큰 사본만(만료 시각 포함, 리프레시 토큰 제외) Token Meter 전용 키체인 항목에
-보관합니다. Claude 연동을 끄면 삭제합니다.
+키체인 확인을 줄이기 위해 액세스 토큰(만료 시각 포함, 리프레시 토큰 제외)과 요금제 표시에 쓰는 항목
+(`subscriptionType`, `rateLimitTier`)의 사본만 Token Meter 전용 키체인 항목에 보관합니다. Claude 연동을 끄면 삭제합니다.
 
 ## 외부 전송
 

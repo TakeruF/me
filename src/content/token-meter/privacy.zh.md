@@ -15,7 +15,7 @@ Token Meter 是一款在你自己的 Mac 上查看 Claude Code、Codex、Copilot
 
 不保存提示词正文与回复正文。不会将 OAuth 访问令牌与钥匙串原始数据写入日志、
 UserDefaults、SQLite、分析服务、崩溃报告或明文文件。
-为减少钥匙串的询问，仅将访问令牌的副本（含有效期，不含刷新令牌）保存在 Token Meter 专用的钥匙串项目中。
+为减少钥匙串的询问，仅将访问令牌（含有效期，不含刷新令牌）以及用于显示套餐的字段（`subscriptionType`、`rateLimitTier`）的副本保存在 Token Meter 专用的钥匙串项目中。
 关闭 Claude 集成时会删除该副本。
 
 ## 对外发送

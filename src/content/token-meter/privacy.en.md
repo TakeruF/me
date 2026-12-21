@@ -15,8 +15,9 @@ Token Meter is an app for reviewing your Claude Code, Codex, Copilot CLI, Antigr
 
 Prompt text and response text are not stored. The OAuth access token and raw Keychain data are never written to logs,
 UserDefaults, SQLite, analytics, crash reports or plain-text files.
-To reduce Keychain prompts, a copy of only the access token (with its expiry, never the refresh token) is kept in
-a Keychain item that belongs to Token Meter. It is deleted when you turn the Claude integration off.
+To reduce Keychain prompts, a copy of only the access token (with its expiry, never the refresh token) and the
+two fields used for the plan label (`subscriptionType`, `rateLimitTier`) is kept in a Keychain item that belongs
+to Token Meter. It is deleted when you turn the Claude integration off.
 
 ## What leaves your device
 

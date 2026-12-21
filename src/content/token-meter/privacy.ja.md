@@ -17,8 +17,9 @@ Token Meterは、Claude Code、Codex、Copilot CLI、Antigravity CLI、Kimi Code
 
 プロンプト本文と応答本文は保存しません。OAuthアクセストークンとKeychainの生データを、ログ、
 UserDefaults、SQLite、Analytics、クラッシュレポート、平文ファイルへ保存しません。
-Keychainの読み取り確認を減らすため、アクセストークン（有効期限を含む。リフレッシュトークンは含まない）の
-コピーだけをmacOS KeychainのToken Meter専用項目に保存します。Claude連携をオフにすると削除します。
+Keychainの読み取り確認を減らすため、アクセストークン（有効期限を含む。リフレッシュトークンは含まない）と
+プラン表示用の項目（`subscriptionType`・`rateLimitTier`）のコピーだけをmacOS KeychainのToken Meter専用項目に
+保存します。Claude連携をオフにすると削除します。
 
 ## 外部送信
 
