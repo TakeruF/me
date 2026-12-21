@@ -93,7 +93,7 @@ const projects = [
     headline: "AIの使用量を、ひと目で。",
     description:
       "Claude Code、Codex、Copilot CLIの利用状況を可視化。日々の使用量からレート制限まで、ネイティブアプリで確認。",
-    platforms: ["macOS 14+", "1.3.3"],
+    platforms: ["macOS 14+", "1.4.0"],
     url: "/projects/token-meter",
     image: "/projects/token-meter.webp",
     alt: "Token Meterのメニューバーとウィジェットに表示されたClaude CodeとCodexの使用量",

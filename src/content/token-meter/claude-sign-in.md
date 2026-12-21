@@ -47,7 +47,7 @@ The first time it reads the item, macOS displays a dialog similar to this:
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
 - Choose **Always Allow** to prevent the dialog from appearing on future refreshes.
-- Choose **Allow** to grant access once. macOS will ask again on the next refresh.
+- Choose **Allow** to grant access once. Token Meter keeps a copy of the access token in its own Keychain item, so macOS asks again only after Claude Code has refreshed its token (about every 8 hours).
 - Choose **Deny** to reject access. You will then need to follow the steps under “If you selected Deny.”
 
 Token Meter's **Allow Keychain access** button performs this read once on demand so the dialog appears immediately after you click, rather than during a background refresh.
@@ -117,7 +117,7 @@ Claude のプラン残量を表示するには、Claude Code が macOS Keychain 
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
 - **常に許可（Always Allow）**を選ぶと、以後の更新では聞かれません。
-- **許可（Allow）**を選ぶと 1 回だけ許可され、次の更新でまた聞かれます。
+- **許可（Allow）**を選ぶと 1 回だけ許可されます。Token Meter はアクセストークンのコピーを自分専用の Keychain 項目に保持するため、次に聞かれるのは Claude Code がトークンを更新した後（約8時間ごと）です。
 - **拒否（Deny）**を選ぶと、以後は下の「拒否してしまったとき」の手順が必要になります。
 
 Token Meter の「キーチェーンへのアクセスを許可」ボタンは、この読み取りをその場で 1 回だけ実行し、バックグラウンドの更新中ではなくクリックの直後にダイアログが出るようにするためのものです。
@@ -187,7 +187,7 @@ claude
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
 - 选择“**始终允许（Always Allow）**”，以后刷新时将不再显示此对话框。
-- 选择“**允许（Allow）**”，只会授权一次，下次刷新时 macOS 会再次询问。
+- 选择“**允许（Allow）**”，只会授权一次。Token Meter 会把访问令牌的副本保存在自己专用的钥匙串项目中，因此只有在 Claude Code 刷新令牌之后（约每 8 小时）才会再次询问。
 - 选择“**拒绝（Deny）**”，访问将被拒绝，之后需要按照“如果误选了拒绝”中的步骤操作。
 
 Token Meter 的“允许访问钥匙串”按钮会按需执行一次读取，让对话框在你点击后立即出现，而不是在后台刷新期间突然出现。
@@ -257,7 +257,7 @@ Claude 요금제의 남은 사용량을 표시하려면 Token Meter가 Claude Co
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
 - **항상 허용(Always Allow)**을 선택하면 이후 새로 고침에서는 다시 묻지 않습니다.
-- **허용(Allow)**을 선택하면 한 번만 허용되며 다음 새로 고침 때 다시 묻습니다.
+- **허용(Allow)**을 선택하면 한 번만 허용됩니다. Token Meter는 액세스 토큰 사본을 자체 키체인 항목에 보관하므로 Claude Code가 토큰을 갱신한 뒤(약 8시간마다)에만 다시 묻습니다.
 - **거부(Deny)**를 선택하면 접근이 거부되며, 이후에는 아래의 “거부를 선택한 경우” 단계를 따라야 합니다.
 
 Token Meter의 **키체인 접근 허용** 버튼은 필요할 때 이 읽기를 한 번 실행합니다. 따라서 백그라운드 새로 고침 중이 아니라 버튼을 클릭한 직후 대화상자가 표시됩니다.
