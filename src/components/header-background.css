@@ -1,12 +1,13 @@
 /* Only the backdrop fades. The controls and open menu stay fully opaque. */
 .site-header {
-  --header-tint: color-mix(in srgb, var(--paper) 89%, transparent);
+  --header-tint: color-mix(in srgb, var(--paper) 96%, transparent);
   --header-blur: blur(20px);
 }
 
 /* The standalone F1 page has its own palette and a fixed navigation bar. */
 .site-nav {
-  --header-tint: rgba(var(--page-rgb), .72);
+  --header-tint: rgba(var(--page-rgb), .96);
+  --header-top: env(safe-area-inset-top);
   --header-blur: saturate(180%) blur(22px);
   background: transparent;
   -webkit-backdrop-filter: none;
@@ -16,15 +17,25 @@
 
 .site-header::before,
 .site-nav::before {
+  /* The 38px controls are centered in the header above the fade extension. */
+  --extension: 32px;
+  --fade-start: calc((100% - var(--extension) + var(--header-top, 0px) + 38px) / 2);
+  --fade: linear-gradient(
+    to bottom,
+    #000 var(--fade-start),
+    #000e calc(var(--fade-start) + 9px),
+    #0008 calc((var(--fade-start) + 100%) / 2),
+    #0002 calc(100% - 9px),
+    transparent
+  );
   content: "";
   position: absolute;
-  inset: 0 0 -32px;
+  inset: 0 0 calc(-1 * var(--extension));
   z-index: -1;
   pointer-events: none;
   background: var(--header-tint);
   -webkit-backdrop-filter: var(--header-blur);
   backdrop-filter: var(--header-blur);
-  --fade: linear-gradient(to bottom, #000 42%, #000e 52%, #000a 66%, #0004 82%, transparent);
   -webkit-mask-image: var(--fade);
   mask-image: var(--fade);
 }
