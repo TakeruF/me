@@ -28,13 +28,14 @@ npm run build
 npm start
 ```
 
-Built with Next.js, React, TypeScript, and Lucide. Typography uses DM Sans and Noto Sans JP through `next/font`.
-The page is rendered as a Server Component. Motion uses CSS and respects reduced-motion preferences.
+Built with Next.js, React, TypeScript, Lucide and local DM Sans and Noto Sans JP fonts.
+Server Components render the pages. The shared header and galleries support client navigation and reduced motion.
 
-- `src/app/page.tsx`: product content, links, and page sections
+- `src/app/[lang]/page.tsx` renders the localized homepage.
+- `src/components/countries/` contains the language menu and its animations. The artwork lives in `public/media/countries/`.
 - `src/lib/products.ts`: product introduction catalog
-- `src/app/work/page.tsx`: product directory
-- `src/app/projects/[slug]/page.tsx`: statically generated product introductions
+- `src/app/[lang]/work/page.tsx` renders the product directory.
+- `src/app/[lang]/projects/[slug]/page.tsx` renders the product introductions.
 - `src/app/globals.css`: visual system and responsive layouts
 - `src/app/layout.tsx`: fonts, document language, and metadata
 - `public/projects/`: optimized WebP versions of the original product screenshots
@@ -63,20 +64,21 @@ The old Vercel portfolio uses `vercel.json` to permanently redirect to the match
 ## Languages
 
 - `/en`, `/ja`, `/zh`, `/ko`: localized homepages, collections and product introductions.
-- The header and footer switch language while retaining the current product.
+- The header keeps the menu open while switching the current page to another language. The URL, browser history and gallery selection follow the switch.
+- The theme follows the system by default. Light and dark overrides persist across visits. Selecting the monitor icon clears the override.
 - Original product names, screenshot contents and signature copy such as “Curiosity, made useful.” remain in their original language.
-- `src/lib/i18n/`: authored translations for visible copy, accessible labels and metadata. Server-rendered translation keeps content readable before JavaScript loads; only the gallery controls hydrate.
-- `scripts/build-locales.mjs`: builds four isolated static exports, assembles them under their locale prefixes, preserves legacy URLs, and creates the sitemap with language alternates.
+- `src/lib/i18n/` provides translations for visible copy, accessible labels and metadata. Server-rendered content and language links work before JavaScript loads.
+- `scripts/build-locales.mjs` exports all four languages together, preserves legacy URLs and creates the sitemap with language alternates.
 - F1 Harmony uses the complete original standalone page with translated text and a matching language selector. Its original CSS, animation script and screenshots are preserved.
 - Hanlu continues to link directly to `hanlu.app/about`. Product applications and lightweight tools keep their original hosting.
 
-Run `npm run build:edgeone` then `npm run verify:export` to check the deployable artifact. A single-language development preview uses `SITE_LOCALE=zh SITE_BASE_PATH=/zh npm run dev` (replace `zh` as needed); use the assembled static output to test all four languages together.
+Run `npm run dev` and open `/ja`, `/en`, `/zh` or `/ko` to preview the site. Run `npm run build:edgeone` then `npm run verify:export` to check the assembled static site, including localized F1 Harmony pages and legacy redirects.
 
 ## Agent index
 
 `/llms.txt` provides a concise English index of products, site languages, documentation, policies and source repositories. `src/app/llms.txt/route.ts` generates it from the public product catalog and existing English translations; hidden products are excluded and projects under development are labeled separately. Current versions and download requirements remain on the linked product pages.
 
-The locale build also places the English export at `out/llms.txt`. Each locale retains an English index, with upstream documentation links following that locale's catalog. `npm run verify:export` checks the root export and locale entry points and verifies that site-owned links lead to exported canonical pages. When adding a site-owned document that is not in a product's resource links, add it to the route's documentation list.
+The build places the English index at `out/llms.txt` and under each locale. `npm run verify:export` checks the root export and locale entry points and verifies that site-owned links lead to exported canonical pages. When adding a site-owned document that is not in a product's resource links, add it to the route's documentation list.
 
 ## Nagi
 

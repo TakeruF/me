@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 const read = path => readFileSync(path, 'utf8');
 const locales = ['en', 'ja', 'zh', 'ko'];
+for (const image of ['ja/track', 'ja/n700s', 'zh/cr400af', 'ko/namsan', 'ko/gate', 'ko/leaf']) {
+ assert.ok(existsSync(`out/media/countries/${image}.webp`), `Missing language menu image: ${image}`);
+}
 const llms = read('out/llms.txt');
 assert.ok(llms.startsWith('# Takeru — Developer & Product Builder\n'), 'llms.txt: Markdown index');
 assert.ok(!llms.includes('<html'), 'llms.txt: plain text response');
@@ -85,7 +88,13 @@ for (const locale of locales) {
   const html = read(`out/${locale}/${page}`);
   assert.ok(html.includes(`<html lang="${locale==='zh'?'zh-CN':locale}"`), `${locale}/${page} document language`);
   assert.ok(html.includes('href="mailto:me@takeruf.com"'), `${locale}/${page} footer contact`);
+  const stickers = html.match(/class="tokyo-sticker"/g) ?? [];
+  assert.equal(stickers.length, page === 'index.html' ? 1 : 0, `${locale}/${page}: Tokyo sticker only on home`);
+  assert.ok(!html.includes('class="section-index"'), `${locale}/${page}: no decorative section numbers`);
   const route = page === 'index.html' ? '' : '/'+page.replace(/\.html$/, '');
+  if (route !== '/projects/f1-harmony') {
+   assert.ok(existsSync(`out/${locale}${route}.txt`), `${locale}/${page}: client navigation payload`);
+  }
   assert.ok(html.includes(`href="https://takeruf.com/${locale}${route}"`), `${locale}/${page} canonical`);
   for (const language of locales) assert.ok(html.includes(`href="/${language}${route}"`), `${page} switch to ${language}`);
   for (const [,url] of html.matchAll(/(?:href|src)="(\/[^" ]*)"/g)) {
@@ -236,7 +245,7 @@ for (const locale of locales) {
  assert.ok(html.includes('Google Play') && !html.includes('84.3 MB'));
  assert.ok(html.includes({en:'Official installs and updates: Google Play',ja:'公式配布・更新：Google Play',zh:'官方安装与更新：Google Play',ko:'공식 설치 및 업데이트: Google Play'}[locale]));
  assert.ok(html.includes({en:'Fits the size of your screen.',ja:'画面の広さに合わせて。',zh:'随屏幕大小而变。',ko:'화면 크기에 맞춰서.'}[locale]));
- assert.equal((html.match(/section-index">\d+<!-- --> \/ (THE DETAILS|詳しく見る|详细介绍|자세히 보기)/g)||[]).length, 1, `${locale} single details label`);
+ assert.equal((html.match(/class="product-story wrap"/g)||[]).length, 1, `${locale} single Nagi story`);
  assert.ok(!html.includes('befa7d79d107dbedae664ad6ef54332c3ffea67972bac40b4cbc5e9d427ed253'));
  assert.ok(!html.includes('0.2.1 · 5.2 MB'), `${locale} stale Nagi story metadata`);
  assert.ok(read(`out/${locale}/work.html`).includes(`/${locale}/projects/nagi`));
