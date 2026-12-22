@@ -130,7 +130,7 @@ html[lang="ko"] body { font-family: var(--font-body), "Apple SD Gothic Neo", "Ma
   grid-template-columns: minmax(0, 1.8fr) 1fr;
   column-gap: 6%;
   align-items: center;
-  padding-block: clamp(28px,3vw,48px) clamp(70px,8vw,110px);
+  padding-bottom: clamp(70px,8vw,110px);
 }
 .intro-name { margin-bottom: 10px; font-size: 18px; font-weight: 600; }
 .hero h1 {
@@ -150,6 +150,8 @@ html[lang="ko"] body { font-family: var(--font-body), "Apple SD Gothic Neo", "Ma
   grid-column: 1;
   justify-self: end;
   width: clamp(158px, 17vw, 218px);
+  /* Let the tower sit beside the first line of the headline. */
+  margin-bottom: max(-52px, -4vw);
   aspect-ratio: 1.5;
   /* Rotate the band and tower together so they meet at a right angle. */
   transform: translateY(20%) rotate(12deg);
@@ -276,13 +278,13 @@ a.repo-row:hover { background: var(--subtle); }
   .wordmark { font-size: 25px; }
   .work-link { padding-inline: 5px; }
   .contact-link { padding-inline: 13px; }
-  .hero { grid-template-columns: 1fr; padding-block: 24px 56px; }
+  .hero { grid-template-columns: 1fr; padding-block: 10px 56px; }
   .hero-copy { margin-top: 24px; }
   .intro-name { font-size: 16px; margin-bottom: 6px; }
   .hero h1 { font-size: min(14.5vw,78px); }
   .hero-lead { max-width: 23em; }
   .work-jump { margin-top: 16px; padding: 10px 16px; }
-  .tokyo-sticker { width: clamp(128px, 36vw, 164px); margin-right: max(0px, 100% - 460px); }
+  .tokyo-sticker { width: clamp(128px, 36vw, 164px); margin-right: max(0px, 100% - 460px); margin-bottom: 0; }
   .section-heading { margin-bottom: 18px; }
   .project-grid { grid-template-columns: minmax(0,1fr); gap: 36px; }
   .project-info { padding-top: 14px; }
