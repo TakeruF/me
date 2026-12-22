@@ -91,9 +91,6 @@ html[lang="ko"] body { font-family: var(--font-body), "Apple SD Gothic Neo", "Ma
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--paper) 89%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 .header-inner {
   height: 82px;
@@ -155,7 +152,7 @@ html[lang="ko"] body { font-family: var(--font-body), "Apple SD Gothic Neo", "Ma
   width: clamp(158px, 17vw, 218px);
   aspect-ratio: 1.5;
   /* Rotate the band and tower together so they meet at a right angle. */
-  transform: translateY(20%) rotate(30deg);
+  transform: translateY(20%) rotate(12deg);
   user-select: none;
 }
 .tokyo-sticker span {

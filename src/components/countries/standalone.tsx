@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useSyncExternalStore } from "react";
 import { CountryMenu } from "./country-menu";
+import "../header-background.css";
 import { LANG_TAGS, type Lang } from "./words";
 import dictionaries from "../../lib/i18n/f1.json";
 

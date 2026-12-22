@@ -1,0 +1,36 @@
+/* Only the backdrop fades. The controls and open menu stay fully opaque. */
+.site-header {
+  --header-tint: color-mix(in srgb, var(--paper) 89%, transparent);
+  --header-blur: blur(20px);
+}
+
+/* The standalone F1 page has its own palette and a fixed navigation bar. */
+.site-nav {
+  --header-tint: rgba(var(--page-rgb), .72);
+  --header-blur: saturate(180%) blur(22px);
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-nav::after { display: none; }
+
+.site-header::before,
+.site-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -32px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--header-tint);
+  -webkit-backdrop-filter: var(--header-blur);
+  backdrop-filter: var(--header-blur);
+  --fade: linear-gradient(to bottom, #000 42%, #000e 52%, #000a 66%, #0004 82%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background: var(--paper); }
+  .site-nav { background: var(--solid); }
+  .site-header::before, .site-nav::before { display: none; }
+}

@@ -2,6 +2,7 @@ import { SiteDocument } from "@/components/language-switcher";
 import type { Metadata, Viewport } from "next";
 import "./fonts.css";
 import "./globals.css";
+import "@/components/header-background.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://takeruf.com"),
