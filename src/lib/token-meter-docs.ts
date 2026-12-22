@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
-import { basePath, currentLocale, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
 
 const root = path.join(process.cwd(), "src/content/token-meter");
 
@@ -48,10 +48,10 @@ const relativeLinks: Record<string, string> = {
   "../data-sources.md": "https://github.com/TakeruF/token_meter/blob/main/docs/data-sources.md",
 };
 
-function toHtml(markdown: string): string {
+function toHtml(locale: Locale, markdown: string): string {
   let html = marked.parse(markdown.trim(), { async: false, gfm: true });
   for (const [from, to] of Object.entries(relativeLinks)) {
-    html = html.replaceAll(`href="${from}"`, `href="${to.startsWith("/") ? basePath() + to : to}"`);
+    html = html.replaceAll(`href="${from}"`, `href="${to.startsWith("/") ? "/" + locale + to : to}"`);
   }
   return (
     html
@@ -79,10 +79,10 @@ export const releaseVersions: string[] = readdirSync(path.join(root, "releases")
 
 export type ReleaseNote = { version: string; html: string };
 
-export function releaseNotes(locale: Locale = currentLocale()): ReleaseNote[] {
+export function releaseNotes(locale: Locale): ReleaseNote[] {
   return releaseVersions.map((version) => ({
     version,
-    html: toHtml(extractSection(read(`releases/v${version}.md`), locale)),
+    html: toHtml(locale, extractSection(read(`releases/v${version}.md`), locale)),
   }));
 }
 
@@ -95,11 +95,11 @@ function stripFrontMatter(markdown: string): string {
 }
 
 /** A single-language document per file, one file per locale. */
-export function localizedDoc(name: string, locale: Locale = currentLocale()): string {
-  return toHtml(stripFrontMatter(read(`${name}.${locale}.md`)));
+export function localizedDoc(name: string, locale: Locale): string {
+  return toHtml(locale, stripFrontMatter(read(`${name}.${locale}.md`)));
 }
 
 /** A multi-language document in one file. */
-export function sectionedDoc(name: string, locale: Locale = currentLocale()): string {
-  return toHtml(promoteHeadings(extractSection(read(`${name}.md`), locale)));
+export function sectionedDoc(name: string, locale: Locale): string {
+  return toHtml(locale, promoteHeadings(extractSection(read(`${name}.md`), locale)));
 }

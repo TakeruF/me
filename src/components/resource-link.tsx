@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { t } from "@/lib/i18n";
+import { type Locale, t as translate, localizedHref } from "@/lib/i18n";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 /**
@@ -7,19 +7,22 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
  * readers) or a page on this site, such as Token Meter's own documents.
  */
 export function ResourceLink({
+  locale,
   href,
   label,
   internal,
   size = 15,
 }: {
+  locale: Locale;
   href: string;
   label: string;
   internal?: boolean;
   size?: number;
 }) {
+  const t = (text: string) => translate(text, locale);
   if (internal) {
     return (
-      <Link href={href}>
+      <Link href={localizedHref(href, locale)}>
         {t(label)}
         <ArrowRight size={size} aria-hidden="true" />
       </Link>

@@ -5,6 +5,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { StoryImage } from "@/lib/product-stories";
 
+// A locale transition remounts the page inside the persistent shell. Keep the
+// slide by product name because translated screenshots can have different URLs.
+const selectedSlides = new Map<string, number>();
+
 export function GalleryInteractive({
   name,
   images,
@@ -16,12 +20,22 @@ export function GalleryInteractive({
 }) {
   const viewport = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; scroll: number } | null>(null);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => Math.min(selectedSlides.get(name) ?? 0, images.length - 1));
   const [dragging, setDragging] = useState(false);
   const pending = useRef<number | null>(null);
   const [announced, setAnnounced] = useState<number | null>(null);
 
   useLayoutEffect(() => {
+    const el = viewport.current;
+    const initial = selectedSlides.get(name) ?? 0;
+    const slide = el?.children[initial];
+    if (el && slide) {
+      el.scrollLeft += slide.getBoundingClientRect().left - el.getBoundingClientRect().left;
+    }
+  }, [name]);
+
+  useLayoutEffect(() => {
+    selectedSlides.set(name, active);
     const el = viewport.current;
     const slide = el?.children[active];
     if (!el || !slide) return;
@@ -34,7 +48,7 @@ export function GalleryInteractive({
     const observer = new ResizeObserver(resize);
     observer.observe(slide);
     return () => observer.disconnect();
-  }, [active]);
+  }, [active, name]);
 
   const closest = useCallback(() => {
     const el = viewport.current;
@@ -124,7 +138,6 @@ export function GalleryInteractive({
     >
       <div className="gallery-heading-row">
         <div>
-          <span className="section-index">{labels.eyebrow}</span>
           <h2>{labels.heading}</h2>
         </div>
         <p>{labels.hint}</p>

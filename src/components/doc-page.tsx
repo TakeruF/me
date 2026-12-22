@@ -1,7 +1,6 @@
-import { localize } from "@/lib/i18n";
+import { type Locale, localize } from "@/lib/i18n";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 
 /**
  * Long-form layout for Token Meter's own documents (release notes, privacy
@@ -9,16 +8,14 @@ import { SiteHeader, SiteFooter } from "@/components/site-chrome";
  * Markdown at build time, so it stays outside the phrase dictionaries.
  */
 export function DocPage({
-  path,
-  eyebrow,
+  locale,
   title,
   lead,
   backPath = "/projects/token-meter",
   backLabel = "Token Meterに戻る",
   children,
 }: {
-  path: string;
-  eyebrow: string;
+  locale: Locale;
   title: string;
   lead?: string;
   backPath?: string;
@@ -26,24 +23,19 @@ export function DocPage({
   children: React.ReactNode;
 }) {
   return localize(
+    locale,
     <>
-      <SiteHeader path={path} />
       <main id="main">
         <section className="doc-hero wrap">
           <Link className="back-to-work" href={backPath}>
             <ArrowLeft size={15} aria-hidden="true" /> {backLabel}
           </Link>
-          <span className="section-index">{eyebrow}</span>
-          <h1>
-            {title}
-            <span className="blue-period">.</span>
-          </h1>
+          <h1>{title}</h1>
           {lead && <p className="doc-lead">{lead}</p>}
         </section>
         {children}
       </main>
-      <SiteFooter path={path} />
-    </>
+    </>,
   );
 }
 

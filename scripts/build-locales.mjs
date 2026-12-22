@@ -1,31 +1,32 @@
+import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { prepareImages } from './prepare-images.mjs';
 import { secureExport } from './secure-export.mjs';
 await prepareImages();
-const root = process.cwd();
-const staging = path.join(root, '.locale-export');
-rmSync(staging, { recursive: true, force: true });
-mkdirSync(staging);
 const locales = ['en', 'ja', 'zh', 'ko'];
+// One route tree and one set of JS chunks for all four languages.
+execFileSync(process.execPath, ['node_modules/next/dist/bin/next', 'build', '--webpack'], {
+ stdio: 'inherit', env: { ...process.env, EDGEONE_STATIC_EXPORT: '1' },
+});
 for (const locale of locales) {
-  execFileSync(process.execPath, ['node_modules/next/dist/bin/next', 'build', '--webpack'], { stdio: 'inherit', env: { ...process.env, EDGEONE_STATIC_EXPORT: '1', SITE_LOCALE: locale, SITE_BASE_PATH: `/${locale}` } });
-  cpSync(path.join(root, 'out'), path.join(staging, locale), { recursive: true });
+ cpSync(`out/${locale}.html`, `out/${locale}/index.html`);
+ cpSync('out/llms.txt', `out/${locale}/llms.txt`);
+ // Preserve existing public image URLs for callers with cached HTML.
+ cpSync('out/projects', `out/${locale}/projects`, { recursive:true, filter: file => !file.endsWith('.html') });
+ cpSync('out/_responsive', `out/${locale}/_responsive`, { recursive: true });
 }
-rmSync('out', { recursive: true, force: true });
-mkdirSync('out');
-for (const locale of locales) cpSync(path.join(staging, locale), `out/${locale}`, { recursive: true });
-// Keep the generated English agent index at the conventional domain-root URL.
-cpSync('out/en/llms.txt', 'out/llms.txt');
-// Next's root metadata image uses an absolute, domain-root URL. Keep that URL
-// available alongside the locale-specific static exports.
-cpSync('out/ja/opengraph-image', 'out/opengraph-image');
+// F1 is independent HTML without the Next runtime. Bundle the same menu for it.
+await build({
+ entryPoints: ['src/components/countries/standalone.tsx'],
+ outfile: 'out/country-menu.js', bundle: true, minify: true, jsx: 'automatic',
+});
 const f1 = readFileSync('public/projects/f1-harmony.html', 'utf8');
 const imageManifest = JSON.parse(readFileSync('src/lib/responsive-images.json', 'utf8'));
 const translations = JSON.parse(readFileSync('src/lib/i18n/f1.json', 'utf8'));
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const paths = ['/', '/work', ...readdirSync('out/ja/projects').filter(x => x.endsWith('.html') && x !== 'hanlu.html').map(x => `/projects/${x.slice(0, -5)}`),
+const paths = ['/', '/work', '/projects/f1-harmony', ...readdirSync('out/ja/projects').filter(x => x.endsWith('.html') && x !== 'hanlu.html').map(x => `/projects/${x.slice(0, -5)}`),
  // Product documents are indexable public pages with localized canonical URLs.
  '/projects/token-meter/releases', '/projects/token-meter/privacy', '/projects/token-meter/claude-sign-in',
  '/projects/furigana-keyboard/privacy', '/projects/furigana-keyboard/terms',
@@ -44,24 +45,32 @@ for (const locale of locales) {
  }
  html = html.replace(/<html lang="[^"]*"/, `<html lang="${locale === 'zh' ? 'zh-CN' : locale}"`)
  .replaceAll('/__SITE_LOCALE__', `/${locale}`)
- .replaceAll('/projects/f1-harmony/assets/', `/${locale}/projects/f1-harmony/assets/`)
- .replace('content="assets/shots/schedule.jpg"', `content="https://takeruf.com/${locale}/projects/f1-harmony/assets/shots/schedule.jpg"`)
+ .replace('content="assets/shots/schedule.jpg"', `content="https://takeruf.com/projects/f1-harmony/assets/shots/schedule.jpg"`)
  .replace('https://takeruf.com/projects/f1-harmony', `https://takeruf.com/${locale}/projects/f1-harmony`);
  const languageNames = { en: 'English', ja: '日本語', zh: '中文', ko: '한국어' };
  const languageLabel = { en: 'Language', ja: '言語', zh: '语言', ko: '언어' }[locale];
  const switches = locales.map(l => `<a lang="${l === 'zh' ? 'zh-CN' : l}" hreflang="${l === 'zh' ? 'zh-CN' : l}" href="/${l}/projects/f1-harmony" ${l === locale ? 'aria-current="true"' : ''}>${languageNames[l]}</a>`).join('');
- html = html.replace('</head>', `${locales.map(l => `<link rel="alternate" hreflang="${l === 'zh' ? 'zh-CN' : l}" href="https://takeruf.com/${l}/projects/f1-harmony">`).join('')}<link rel="alternate" hreflang="x-default" href="https://takeruf.com/en/projects/f1-harmony"><style>.locale-nav{position:fixed;top:calc(4px + env(safe-area-inset-top));right:max(20px,calc((100vw - 1200px)/2));z-index:101;display:flex;justify-content:flex-end;padding:0;background:transparent;color:var(--text);font:12px system-ui}@media(max-width:560px){.locale-nav{top:calc(var(--nav) + env(safe-area-inset-top) + 4px);right:var(--inset)}}.locale-nav details{position:relative}.locale-nav summary{display:flex;align-items:center;min-height:44px;list-style:none;cursor:pointer;border-bottom:1px solid currentColor}.locale-nav summary::-webkit-details-marker{display:none}.locale-nav summary:after{width:5px;height:5px;margin:-3px 0 0 7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;content:'';transform:rotate(45deg)}.locale-nav details[open] summary:after{margin-top:3px;transform:rotate(225deg)}.locale-nav .language-menu{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:112px;padding:5px;background:#17171a;color:#ddd;border:1px solid #39393f;box-shadow:0 12px 28px rgba(0,0,0,.35)}.locale-nav a{display:flex;align-items:center;min-height:40px;padding:0 10px;color:inherit;text-decoration:none}.locale-nav a:hover,.locale-nav a:focus-visible,.locale-nav a[aria-current]{color:#fff;background:#29292d;outline:none}</style></head>`)
- .replace(/(<body[^>]*>)/, `$1<nav class="locale-nav" aria-label="${languageLabel}"><details><summary aria-label="${languageNames[locale]}: ${languageLabel}">${languageNames[locale]}</summary><div class="language-menu">${switches}</div></details></nav>`)
- .replace('</head>', `<script src="/${locale}/site-disclosures.js" defer></script></head>`);
+ html = html.replace('</head>', `${locales.map(l => `<link rel="alternate" hreflang="${l === 'zh' ? 'zh-CN' : l}" href="https://takeruf.com/${l}/projects/f1-harmony">`).join('')}<link rel="alternate" hreflang="x-default" href="https://takeruf.com/en/projects/f1-harmony"><style>
+ :root[data-theme=light]{${f1.match(/:root\{([^}]+)/)[1]};color-scheme:light}
+ :root[data-theme=dark]{${f1.match(/prefers-color-scheme:dark\)\{:root\{([^}]+)/)[1]};color-scheme:dark}
+ .locale-nav{--subtle:color-mix(in srgb,var(--text) 6%,var(--solid));--hover:color-mix(in srgb,var(--text) 10%,var(--solid));font:14px system-ui;color:var(--text);flex:none}
+ .locale-nav details{position:relative}.locale-nav summary{list-style:none;cursor:pointer}
+ .locale-nav summary::-webkit-details-marker{display:none}
+ .locale-nav .language-menu{position:absolute;right:0;display:grid;min-width:130px;padding:12px;gap:12px;background:var(--solid);border-radius:16px}
+ .nav-links{margin-left:auto}.nav-inner{gap:16px}.nav-inner .brand{min-width:0}.brand span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ @media(max-width:600px){.nav-links a:first-child{display:none}.nav-links{flex:none}}
+ </style></head>`)
+ .replace('</div></div></nav>', `</div><div class="locale-nav"><details><summary aria-label="${languageNames[locale]}: ${languageLabel}">${languageNames[locale]}</summary><div class="language-menu">${switches}</div></details></div></div></nav>`)
+ .replace('</head>', `<link rel="stylesheet" href="/country-menu.css"><script>try{const mode=localStorage.getItem("takeru-theme");if(mode)document.documentElement.dataset.theme=mode}catch{}</script><script src="/country-menu.js" defer></script><script src="/site-disclosures.js" defer></script></head>`);
  // Keep the standalone page's layout while reserving image space and serving real size variants.
  html = html.replace(/<img\b([^>]*?)\bsrc="([^"]+)"([^>]*)>/g, (tag, before, src, after) => {
   const image = imageManifest[src.replace(/^\/(en|ja|zh|ko)(?=\/)/, '')];
   if (!image) return tag;
-  const variants = image.variants.map(v => `/${locale}${v.src} ${v.width}w`).join(', ');
+  const variants = image.variants.map(v => `${v.src} ${v.width}w`).join(', ');
   const sizes = /class="hero-mark"/.test(tag) ? '(max-width: 560px) 66px, 78px'
    : /class="device /.test(tag) ? '(max-width: 560px) 210px, (max-width: 860px) 36vw, 288px'
    : /assets\/app-icon/.test(src) ? '30px' : '(max-width: 860px) 42vw, 285px';
-  return `<img${before}src="/${locale}${image.variants.at(-1).src}"${after} width="${image.width}" height="${image.height}" srcset="${variants}" sizes="${sizes}" decoding="async">`;
+  return `<img${before}src="${image.variants.at(-1).src}"${after} width="${image.width}" height="${image.height}" srcset="${variants}" sizes="${sizes}" decoding="async">`;
  });
  writeFileSync(`out/${locale}/projects/f1-harmony.html`, html);
 }
@@ -90,8 +99,6 @@ writeFileSync('out/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset 
 // Preserve shared download URLs and route the former landing page by language.
 writeFileSync('out/nagi.html', redirect('/en/projects/nagi'));
 writeFileSync('out/androp.html', redirect('/en/projects/androp'));
-cpSync('public/nagi', 'out/nagi', { recursive: true });
 cpSync('out/ja/404.html', 'out/404.html');
 writeFileSync('out/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://takeruf.com/sitemap.xml\n');
 secureExport();
-rmSync(staging, { recursive: true, force: true });

@@ -1,4 +1,4 @@
-import { currentLocale } from "./i18n";
+import type { Locale } from "./i18n";
 
 export type Product = {
   slug: string;
@@ -45,7 +45,7 @@ export const categories = [
 ] as const;
 export const categoryIds = ["everyday", "learning", "developer", "open-source"];
 
-const andropScreenshots = {
+const andropImages = {
   "en": {
     "recipients": {
       "src": "/projects/androp-120-recipients-en.webp",
@@ -90,10 +90,10 @@ const andropScreenshots = {
       "height": 2200
     }
   }
-}[currentLocale() === "zh" ? "zh" : "en"];
+};
 
-function perAppScreenshot(scene: string, caption: string) {
-  const language = currentLocale() === "zh" ? "zh" : "en";
+export function perAppScreenshot(locale: Locale, scene: string, caption: string) {
+  const language = locale === "zh" ? "zh" : "en";
   return {
     src: `/projects/per-app-110-${scene}-${language}.webp`,
     width: 1080,
@@ -104,9 +104,11 @@ function perAppScreenshot(scene: string, caption: string) {
   };
 }
 
-export const perAppList = perAppScreenshot("list", "アプリごとの表示言語を一覧で確認");
+function catalog(locale: Locale): Product[] {
+  const andropScreenshots = andropImages[locale === "zh" ? "zh" : "en"];
+  const perAppList = perAppScreenshot(locale, "list", "アプリごとの表示言語を一覧で確認");
 
-export const products: Product[] = [
+  return [
 {
   "slug": "androp",
   "name": "anDrop",
@@ -131,11 +133,11 @@ export const products: Product[] = [
     },
     {
       "label": "使い方・トラブル対処",
-      "href": `https://github.com/TakeruF/androp/blob/main/docs/usage${currentLocale() === "zh" ? "" : ".en"}.md`
+      "href": `https://github.com/TakeruF/androp/blob/main/docs/usage${locale === "zh" ? "" : ".en"}.md`
     },
     {
       "label": "対応機種・テスト記録",
-      "href": `https://github.com/TakeruF/androp/blob/main/docs/compatibility${currentLocale() === "zh" ? "" : ".en"}.md`
+      "href": `https://github.com/TakeruF/androp/blob/main/docs/compatibility${locale === "zh" ? "" : ".en"}.md`
     },
     {
       "label": "GitHub",
@@ -733,11 +735,11 @@ export const products: Product[] = [
     image: perAppList,
     gallery: [
       perAppList,
-      perAppScreenshot("picker", "アプリの対応言語を確認して、言語と地域を選択"),
-      perAppScreenshot("filter", "英語に設定したアプリだけを表示"),
-      perAppScreenshot("backup", "言語設定をJSONに保存・復元"),
-      perAppScreenshot("setup", "Shizukuのセットアップガイド"),
-      perAppScreenshot("help", "できること・できないことのヘルプ"),
+      perAppScreenshot(locale, "picker", "アプリの対応言語を確認して、言語と地域を選択"),
+      perAppScreenshot(locale, "filter", "英語に設定したアプリだけを表示"),
+      perAppScreenshot(locale, "backup", "言語設定をJSONに保存・復元"),
+      perAppScreenshot(locale, "setup", "Shizukuのセットアップガイド"),
+      perAppScreenshot(locale, "help", "できること・できないことのヘルプ"),
     ],
     motif: "Aa / あ",
     visualLabel: "A LANGUAGE FOR EVERY APP.",
@@ -1077,13 +1079,17 @@ export const products: Product[] = [
     visualLabel: "THE RIGHT ACCOUNT. THE RIGHT ACTION.",
     tone: "mint",
   },
-];
+  ];
+}
+
+export const products = catalog("en");
+const chineseProducts = catalog("zh");
 
 export function productPath(slug: string) {
   return `/projects/${slug}`;
 }
-export function findProduct(slug: string) {
-  return products.find((product) => product.slug === slug);
+export function findProduct(slug: string, locale: Locale) {
+  return (locale === "zh" ? chineseProducts : products).find((product) => product.slug === slug);
 }
 
 export const workProducts = products.filter(

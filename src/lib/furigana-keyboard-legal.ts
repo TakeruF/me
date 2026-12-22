@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { currentLocale, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
 
 export const legalDocuments = ["privacy", "terms"] as const;
 export type LegalDocument = (typeof legalDocuments)[number];
@@ -14,7 +14,7 @@ function documentLocale(locale: Locale): "ja" | "en" | "zh" | "ko" {
 
 export function legalLines(
   document: LegalDocument,
-  locale: Locale = currentLocale(),
+  locale: Locale,
 ): string[] {
   return readFileSync(path.join(root, `${document}.${documentLocale(locale)}.txt`), "utf8")
     .split(/\r?\n/)
