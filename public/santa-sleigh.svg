@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .deer { animation: bound .72s ease-in-out infinite; }
+      .head { transform-origin: 36px 38px; animation: nod .72s ease-in-out -.09s infinite; }
+      .sled { animation: bound .72s ease-in-out -.52s infinite; }
+      .reins { transform-origin: 100px 44px; animation: slack .72s ease-in-out -.6s infinite; }
+      .front, .rear, .knee, .hock {
+        animation: stride .72s ease-in-out infinite;
+        animation-delay: var(--phase, 0s);
+      }
+      .far { --phase: -.12s; }
+      .front { transform-origin: 51px 55px; }
+      .rear { transform-origin: 73px 54px; animation-name: kick; }
+      .knee { transform-origin: 39px 66px; animation-name: fold; }
+      .hock { transform-origin: 86px 65px; animation-name: extend; }
+    }
+    @keyframes bound { 50% { transform: translateY(5px); } }
+    @keyframes nod { 50% { transform: rotate(-9deg); } }
+    @keyframes slack { 50% { transform: scaleY(.72); } }
+    @keyframes stride {
+      0%,100% { transform: rotate(32deg); }
+      55% { transform: rotate(-63deg); }
+    }
+    @keyframes kick {
+      0%,100% { transform: rotate(-28deg); }
+      60% { transform: rotate(52deg); }
+    }
+    @keyframes fold {
+      0%,100% { transform: rotate(4deg); }
+      36% { transform: rotate(-15deg); }
+      72% { transform: rotate(-102deg); }
+    }
+    @keyframes extend {
+      0%,100% { transform: rotate(-14deg); }
+      40% { transform: rotate(-46deg); }
+      75% { transform: rotate(27deg); }
+    }
+  </style>
+  <path class="reins" d="M46 45Q92 85 146 48M46 45Q95 74 146 48" fill="none" stroke="#bf863a" stroke-width="2"/>
+  <g class="deer">
+    <g stroke-width="6.5" fill="none">
+      <g class="far" stroke="#78412a">
+        <g class="front">
+          <path d="M51 55L39 66"/>
+          <g class="knee">
+            <path d="M39 66L28 78"/>
+            <path d="M28 78L25 80" stroke="#493027"/>
+          </g>
+        </g>
+        <g class="rear">
+          <path d="M73 54L86 65"/>
+          <g class="hock">
+            <path d="M86 65L101 69"/>
+            <path d="M101 69L104 70" stroke="#493027"/>
+          </g>
+        </g>
+      </g>
+      <g class="near" stroke="#aa5c33">
+        <g class="front">
+          <path d="M51 55L39 66"/>
+          <g class="knee">
+            <path d="M39 66L28 78"/>
+            <path d="M28 78L25 80" stroke="#493027"/>
+          </g>
+        </g>
+        <g class="rear">
+          <path d="M73 54L86 65"/>
+          <g class="hock">
+            <path d="M86 65L101 69"/>
+            <path d="M101 69L104 70" stroke="#493027"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g fill="#aa5c33" stroke="#aa5c33" stroke-width="7">
+    <path d="M39 32Q48 46 69 42C91 39 88 66 64 64Q42 64 34 39Z"/>
+  </g>
+  <path d="M82 45Q87 33 96 35Q93 46 82 45M30 37Q44 42 47 60Q31 54 30 37" fill="#ffe3bc"/>
+    <g class="head">
+  <g fill="none" stroke="#603928" stroke-width="4">
+    <path d="M30 26Q16 21 18 6M21 17L10 11M33 26Q46 16 44 4M40 17L53 11M44 10L36 5"/>
+  </g>
+  <path d="M41 28Q59 18 51 30L41 34C42 49 13 47 10 37Q8 32 18 30Q29 14 41 28" fill="#bd7443"/>
+  <circle cx="10" cy="35" r="5" fill="#f34232"/>
+  <circle cx="28" cy="31" r="2" fill="#2b1a16"/>
+    </g>
+  <path d="M36 49L47 40" stroke="#ba2923" stroke-width="5"/>
+  <circle cx="37" cy="51" r="4" fill="#ffc751"/>
+  </g>
+  <g class="sled">
+  <!-- Gift sack, coat and mittens -->
+  <path d="M189 69Q178 46 200 33L194 20L214 24L209 34Q239 47 219 70" fill="#276653"/>
+  <path d="M199 33L210 35" stroke="#ebb348" stroke-width="4"/>
+  <path d="M158 66Q147 33 175 36Q195 36 195 70" fill="#c32e28"/>
+  <path d="M177 46Q169 57 147 48" fill="none" stroke="#ea4131" stroke-width="13"/>
+  <path d="M151 43L148 55" stroke="white" stroke-width="6"/>
+  <circle cx="141" cy="47" r="7" fill="#253949"/>
+  <!-- Santa -->
+  <circle cx="166" cy="30" r="15" fill="#ffcb9b"/>
+  <path d="M153 33Q163 36 176 29L181 23Q189 43 161 52Q147 46 153 33" fill="#fff" stroke="#d8e5eb"/>
+  <circle cx="153" cy="33" r="4" fill="#fa8669"/>
+  <circle cx="161" cy="28" r="2" fill="#382626"/>
+  <path d="M151 21Q166 -11 196 21L178 16L179 22" fill="#df3227"/>
+  <path d="M151 21Q166 17 180 22" fill="none" stroke="#fff" stroke-width="7"/>
+  <circle cx="196" cy="21" r="6" fill="#fff"/>
+  <!-- Sleigh -->
+  <path d="M146 76L140 89M204 76L198 89M216 89H126Q105 89 110 76Q113 71 118 77" fill="none" stroke="#d69831" stroke-width="5"/>
+  <path d="M119 56Q162 73 225 53L215 75Q211 81 196 81H150Q130 81 119 56" fill="#be2625"/>
+  <path d="M119 56Q162 73 225 53" fill="none" stroke="#ffca5b" stroke-width="5"/>
+  <path d="M174 65L177 71L184 72L177 74L174 80L171 74L164 72L171 71Z" fill="#ffe7a4"/>
+  </g>
+</svg>

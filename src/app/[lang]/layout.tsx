@@ -1,6 +1,7 @@
 import { locales } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-chrome";
+import { Snowfall } from "@/components/snowfall";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -15,6 +16,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <>
       {children}
       <SiteFooter locale={locale} />
+      <Snowfall locale={locale} />
     </>
   );
 }
