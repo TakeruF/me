@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useId,
   useLayoutEffect,
@@ -274,9 +275,15 @@ type MenuProps = {
 export function CountryMenu(props: MenuProps) {
   const { current, path } = props;
   const appearance = useTheme();
-  const [visible, setVisible] = useState(false);
+  // Keep the static links only until React takes over. The browser can paint
+  // an open <details> before it dispatches toggle, including before hydration.
+  const [visible, setVisible] = useState<boolean | null>(null);
+  const readInitialOpen = useCallback((details: HTMLDetailsElement | null) => {
+    if (details) setVisible(details.open);
+  }, []);
   return (
     <details
+      ref={readInitialOpen}
       className={`language-switcher ${styles.switcher}`}
       onToggle={(event) => setVisible(event.currentTarget.open)}
     >
@@ -287,9 +294,8 @@ export function CountryMenu(props: MenuProps) {
           <path d="M4 9h16M4 15h16" />
         </svg>
       </summary>
-      {visible ? (
-        <Panel {...props} appearance={appearance} />
-      ) : (
+      {visible && <Panel {...props} appearance={appearance} />}
+      {visible === null && (
         <nav className={styles.fallback} aria-label={WORDS.menu[current]}>
           <a href={`/${current}#open-source`}>{WORDS.code[current]}</a>
           <a href={`/${current}#about`}>{WORDS.about[current]}</a>
