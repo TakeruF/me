@@ -247,6 +247,13 @@ for (const source of ['/androp/beta', '/androp/beta/']) {
  assert.equal(redirect?.statusCode, 302);
 }
 assert.deepEqual(beta.packages.map(item => item.arch).sort(), ['arm64', 'x86_64']);
+const downloadSource = read('edge-functions/downloads/androp/[[default]].js');
+assert.ok(downloadSource.includes(`https://github.com/TakeruF/me/releases/download/androp-beta-${beta.build}/`));
+for (const pkg of beta.packages) {
+ const file = `anDrop-${beta.version}-${beta.build}-${pkg.arch}.dmg`;
+ assert.ok(downloadSource.includes(`["${file}", ${pkg.bytes}]`), `Missing edge download for ${file}`);
+}
+assert.ok(!read('out/sitemap.xml').includes('/projects/androp/beta'));
 for (const locale of locales) {
  const page = read(`out/${locale}/projects/androp/beta.html`);
  assert.ok(page.includes(`href="mailto:support@takeruf.com?subject=anDrop%20Beta%20${beta.build}"`));

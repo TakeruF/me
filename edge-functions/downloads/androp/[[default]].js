@@ -1,0 +1,57 @@
+// Serve only the notarized beta downloads. Never forward client cookies or
+// credentials to GitHub, and never cache a temporary release-assets URL.
+const root = "https://github.com/TakeruF/me/releases/download/androp-beta-14149/";
+const packages = new Map([
+  ["anDrop-1.4.1-14149-arm64.dmg", 31361947],
+  ["anDrop-1.4.1-14149-x86_64.dmg", 32488142],
+]);
+
+export async function onRequest({ request }) {
+  const { pathname } = new URL(request.url);
+  const file = pathname.slice("/downloads/androp/".length);
+  if (!pathname.startsWith("/downloads/androp/") || !packages.has(file)) {
+    return new Response("Not Found", { status: 404 });
+  }
+  const { method } = request;
+  if (method !== "GET" && method !== "HEAD") {
+    return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+
+  const origin = root + file;
+  const fallback = () => new Response(null, {
+    status: 302,
+    headers: { Location: origin, "Cache-Control": "no-store" },
+  });
+  const range = request.headers.get("Range");
+  let response;
+  try {
+    response = await fetch(origin, {
+      method,
+      headers: range ? { Range: range } : {},
+      redirect: "follow",
+    });
+  } catch {
+    return fallback();
+  }
+  const size = packages.get(file);
+  if (response.status === 416) {
+    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+  }
+  const partial = response.status === 206;
+  const contentRange = response.headers.get("Content-Range");
+  if (partial ? !range || !contentRange?.endsWith(`/${size}`)
+    : response.status !== 200 || Number(response.headers.get("Content-Length")) !== size) {
+    return fallback();
+  }
+  const headers = new Headers({
+    "Content-Disposition": `attachment; filename="${file}"`,
+    "Content-Type": "application/octet-stream",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": partial ? "no-store" : "public, max-age=86400, immutable",
+    "Accept-Ranges": "bytes",
+  });
+  if (partial) headers.set("Content-Range", contentRange);
+  const length = response.headers.get("Content-Length");
+  if (length) headers.set("Content-Length", length);
+  return new Response(method === "HEAD" ? null : response.body, { status: response.status, headers });
+}
