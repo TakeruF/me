@@ -106,6 +106,16 @@ export default async function Beta({ params }: LocaleProps) {
           <span>{text.os}</span>
           <span><BadgeCheck size={16} aria-hidden="true" />{text.signed}</span>
         </div>
+        <section className={styles.feedback} aria-labelledby="feedback">
+          <h2 id="feedback">{text.support}</h2>
+          <a href={`mailto:support@takeruf.com?subject=anDrop%20Beta%20${release.build}`}>
+            <Mail size={15} aria-hidden="true" />support@takeruf.com
+          </a>
+          <div className={styles.wechat}>
+            <MessagesSquare size={15} aria-hidden="true" />{text.wechat}
+            <CopyID value="takeruf" label={text.copy} copied={text.copied} manual={text.manual} />
+          </div>
+        </section>
       </div>
       <div className={styles.options}>
         {release.packages.map(({ name, arch, bytes }) => {
@@ -131,16 +141,6 @@ export default async function Beta({ params }: LocaleProps) {
       </div>
       <p className={styles.help}><strong>{text.which}</strong>{" "}{text.help}</p>
       <div className={styles.more}>
-        <section className={styles.feedback} aria-labelledby="feedback">
-          <h2 id="feedback">{text.support}</h2>
-          <a href={`mailto:support@takeruf.com?subject=anDrop%20Beta%20${release.build}`}>
-            <Mail size={17} aria-hidden="true" />support@takeruf.com
-          </a>
-          <div className={styles.wechat}>
-            <MessagesSquare size={17} aria-hidden="true" />{text.wechat}
-            <CopyID value="takeruf" label={text.copy} copied={text.copied} manual={text.manual} />
-          </div>
-        </section>
         <details>
           <summary>{text.install}<ChevronDown size={18} aria-hidden="true" /></summary>
           <p>{text.setup}</p>
