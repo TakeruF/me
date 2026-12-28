@@ -22,7 +22,7 @@ for (const [, href] of llms.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g)) {
  assert.ok(existsSync(htmlFile), `llms.txt: missing destination ${href}`);
  assert.ok(read(htmlFile).includes(`rel="canonical" href="${href}"`), `llms.txt: canonical destination ${href}`);
 }
-const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.1.0', '1.4.2', '1.7.1', '1.3.8'].every(version => html.includes(version));
+const homeVersions = html => ['2.0.0', '1.0.4', '1.0.6', '1.1.0', '1.4.2', '1.7.1', '1.4.0'].every(version => html.includes(version));
 
 // Check the deployable files, including scripts added by Next and standalone pages.
 function verifyScriptPolicies(directory) {
@@ -110,29 +110,30 @@ for (const locale of locales) {
  assert.ok(read(`out/${locale}/work.html`).match(/<section[^>]*id="everyday"[\s\S]*?androp[\s\S]*?<\/section>/), `${locale} anDrop everyday category`);
  assert.ok(read('out/sitemap.xml').includes(`https://takeruf.com/${locale}/projects/androp`));
  assert.equal((androp.match(/class="screen-slide /g)||[]).length, 4, `${locale} anDrop demo gallery`);
+ assert.equal((androp.match(/class="story-section /g)||[]).length, 8, `${locale} anDrop shared story layout`);
  assert.ok(androp.includes('OPPO Find X9 Pro') && androp.includes('OPPO Pad 4 Pro'), `${locale} tested anDrop devices`);
- assert.ok(androp.includes('1.3.8') && androp.includes('Pura 70'), `${locale} anDrop release coverage`);
- assert.ok(androp.includes('https://github.com/TakeruF/androp/releases/tag/v1.3.8'), `${locale} anDrop release notes`);
+ assert.ok(androp.includes('1.4.0') && androp.includes('Pura 70') && androp.includes('Redmi K90 Pro Max'), `${locale} anDrop release coverage`);
+ assert.ok(androp.includes('https://github.com/TakeruF/androp/releases/tag/v1.4.0'), `${locale} anDrop release notes`);
  assert.ok(androp.includes(locale === 'zh' ? '通过 anDrop 发送原始文件' : 'Send Originals with anDrop'), `${locale} anDrop original-file sending`);
  assert.ok(!androp.includes('最大16ファイル') && !androp.includes('maximum of 16 files'), `${locale} retired Huawei caps absent`);
  assert.ok(!androp.includes('TakeruF/cn-android-share'), `${locale} current anDrop repository`);
  assert.ok(androp.includes('App Sandbox') && androp.includes('4 MiB'), `${locale} anDrop sandbox and physical test scope`);
  const andropCopy = {
-  en: ['Notifications clear themselves after three minutes.', 'Receive automatically from trusted devices.', 'Share Live Photos as files, too.'],
-  ja: ['通知は3分で、自動的に片づく。', '信頼した相手からは、自動で受信。', 'Live Photoも、ファイルとして共有。'],
-  zh: ['通知，3分钟后自动清理。', '来自信任的设备，自动接收。', '实况照片，也能作为文件共享。'],
-  ko: ['알림은 3분 뒤 자동으로 정리됩니다.', '신뢰하는 기기에서 자동으로 수신하세요.', 'Live Photo도 파일로 공유하세요.'],
+  en: ['Up and running in three steps.', 'Receive automatically from trusted devices.', 'Share Live Photos as files, too.'],
+  ja: ['3ステップで、はじめる。', '信頼した相手からは、自動で受信。', 'Live Photoも、ファイルとして共有。'],
+  zh: ['三步就能用起来。', '来自信任的设备，自动接收。', '实况照片，也能作为文件共享。'],
+  ko: ['세 단계로 시작하세요.', '신뢰하는 기기에서 자동으로 수신하세요.', 'Live Photo도 파일로 공유하세요.'],
  };
  for (const copy of andropCopy[locale]) assert.ok(androp.includes(copy), `${locale} anDrop current features: ${copy}`);
- for (const scene of ['recipients', 'sending', 'trusted', 'settings']) {
-  assert.ok(androp.includes(`androp-120-${scene}-${locale === 'zh' ? 'zh' : 'en'}.webp`), `${locale} localized anDrop ${scene}`);
+ for (const scene of ['140-recipients', '140-sending', '140-receiving', '141-settings']) {
+  assert.ok(androp.includes(`androp-${scene}-${locale === 'zh' ? 'zh' : 'en'}.webp`), `${locale} localized anDrop ${scene}`);
  }
  const inapp = read(`out/${locale}/projects/inapp-alt-tab.html`);
  assert.ok(inapp.includes('https://github.com/TakeruF/inapp-alt-tab/releases/latest'), `${locale} InApp download`);
  assert.ok(read(`out/${locale}/work.html`).match(/<section[^>]*id="everyday"[\s\S]*?inapp-alt-tab[\s\S]*?<\/section>/), `${locale} InApp everyday category`);
  assert.ok(read('out/sitemap.xml').includes(`https://takeruf.com/${locale}/projects/inapp-alt-tab`));
  const publishedVersions = {
-  'androp': '1.3.8', 'nagi': '1.7.1', 'token-meter': '1.4.2',
+  'androp': '1.4.0', 'nagi': '1.7.1', 'token-meter': '1.4.2',
   'inapp-alt-tab': '1.2.1', 'per-app-language': '1.1.0',
   'furigana-keyboard': '1.0.0-rc.5', 'ai-dict': '0.4.0',
  };

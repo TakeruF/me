@@ -132,7 +132,7 @@ export function GalleryInteractive({
 
   return (
     <section
-      className={`screen-gallery wrap${name === "anDrop" ? " screen-gallery-androp" : ""}`}
+      className="screen-gallery wrap"
       aria-label={`${name}: ${labels.screenshots}`}
       aria-roledescription={labels.carousel}
     >

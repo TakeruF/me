@@ -45,52 +45,16 @@ export const categories = [
 ] as const;
 export const categoryIds = ["everyday", "learning", "developer", "open-source"];
 
-const andropImages = {
-  "en": {
-    "recipients": {
-      "src": "/projects/androp-120-recipients-en.webp",
-      "width": 920,
-      "height": 816
-    },
-    "sending": {
-      "src": "/projects/androp-120-sending-en.webp",
-      "width": 920,
-      "height": 900
-    },
-    "trusted": {
-      "src": "/projects/androp-120-trusted-en.webp",
-      "width": 840,
-      "height": 896
-    },
-    "settings": {
-      "src": "/projects/androp-120-settings-en.webp",
-      "width": 920,
-      "height": 2200
-    }
-  },
-  "zh": {
-    "recipients": {
-      "src": "/projects/androp-120-recipients-zh.webp",
-      "width": 920,
-      "height": 756
-    },
-    "sending": {
-      "src": "/projects/androp-120-sending-zh.webp",
-      "width": 920,
-      "height": 912
-    },
-    "trusted": {
-      "src": "/projects/androp-120-trusted-zh.webp",
-      "width": 840,
-      "height": 840
-    },
-    "settings": {
-      "src": "/projects/androp-120-settings-zh.webp",
-      "width": 920,
-      "height": 2200
-    }
-  }
-};
+function andropScreenshot(locale: Locale, scene: string, alt: string, caption: string, version = "140") {
+  return {
+    src: `/projects/androp-${version}-${scene}-${locale === "zh" ? "zh" : "en"}.webp`,
+    width: 1600,
+    height: 1000,
+    portrait: false,
+    alt,
+    caption,
+  };
+}
 
 export function perAppScreenshot(locale: Locale, scene: string, caption: string) {
   const language = locale === "zh" ? "zh" : "en";
@@ -105,7 +69,12 @@ export function perAppScreenshot(locale: Locale, scene: string, caption: string)
 }
 
 function catalog(locale: Locale): Product[] {
-  const andropScreenshots = andropImages[locale === "zh" ? "zh" : "en"];
+  const andropGallery = [
+    andropScreenshot(locale, "recipients", "MacのanDropで、Huawei・OPPO・Xiaomiのスマートフォンから送信先を選ぶ画面。", "メーカーが違っても、送信先はひとつの一覧に。"),
+    andropScreenshot(locale, "sending", "同じファイルを3台のスマートフォンに送り、進捗を端末ごとに表示するanDrop。", "複数の相手に、進捗・取消・再試行をそれぞれ。"),
+    andropScreenshot(locale, "receiving", "スマートフォンから受信中のファイルと、受信済みのファイルが並ぶanDropの転送画面。", "受信の進み具合を確認し、届いたファイルはFinderですぐに表示。"),
+    andropScreenshot(locale, "settings", "信頼した端末からの自動受信をオンにしたanDropの設定画面。", "受信範囲・保存先・写真への自動取り込みを、まとめて設定。", "141"),
+  ];
   const perAppList = perAppScreenshot(locale, "list", "アプリごとの表示言語を一覧で確認");
 
   return [
@@ -114,9 +83,9 @@ function catalog(locale: Locale): Product[] {
   "name": "anDrop",
   "category": "Everyday tools",
   "eyebrow": "YOUR MAC. THEIR BUILT-IN SHARE.",
-  "headline": "安卓互传も、华为分享も、Macで。",
-  "description": "互传联盟と华为分享に正式対応。Macと対応スマートフォン・タブレットの間でファイルを双方向に共有。スマホ側の追加アプリやアカウント登録は不要です。",
-  "platforms": "macOS 14+ · Apple Silicon · 1.3.8",
+  "headline": "Xiaomiも、OPPOも、Huaweiも。Macと直接ファイル共有。",
+  "description": "対応スマートフォン・タブレットの標準の共有機能で、Macとファイルを双方向に送受信。スマホ側の追加アプリやアカウント登録は不要です。ファイルは同じWi-Fiの中で直接届きます。",
+  "platforms": "macOS 14+ · Apple Silicon · 1.4.0",
   "primary": {
     "label": "Mac版をダウンロード",
     "href": "https://github.com/TakeruF/androp/releases/latest"
@@ -128,8 +97,8 @@ function catalog(locale: Locale): Product[] {
       "internal": true
     },
     {
-      "label": "1.3.8の更新内容",
-      "href": "https://github.com/TakeruF/androp/releases/tag/v1.3.8"
+      "label": "1.4.0の更新内容",
+      "href": "https://github.com/TakeruF/androp/releases/tag/v1.4.0"
     },
     {
       "label": "使い方・トラブル対処",
@@ -146,22 +115,6 @@ function catalog(locale: Locale): Product[] {
   ],
   "features": [
     {
-      "title": "App Sandboxで、ファイルへのアクセスを限定。",
-      "text": "アプリと転送ツールをApp Sandbox内で実行。共有するファイルと保存先への許可で動作します。アップデート後、独自の保存先を使っていた場合は設定から一度選び直してください。"
-    },
-    {
-      "title": "通知は3分で、自動的に片づく。",
-      "text": "送信済み・受信済み・転送失敗の通知は、アプリ起動中なら3分後に自動で消えます。スリープや終了中に期限を過ぎた分は、復帰・次回起動時に整理。転送履歴はアプリに残ります。"
-    },
-    {
-      "title": "Live Photoも、ファイルとして共有。",
-      "text": "Apple・Android／OPPO・Huaweiの動く写真をローカルで形式変換。設定で有効にすると、受信した写真・動画・Live Photoを「写真」に自動で追加できます。初期設定はオフです。"
-    },
-    {
-      "title": "华为分享に、正式対応。",
-      "text": "Huawei Pura 70・HarmonyOS 7で双方向転送を確認。端末標準の华为分享から使え、Petalの起動は不要です。両端を同じWi-Fiに接続して共有できます。"
-    },
-    {
       "title": "クリックして送信、別の端末にも。",
       "text": "Finderの「共有 → anDrop」から端末をクリックすると送信開始。送信中も別の端末をクリックして同じファイルを送れます。進捗・取消・再試行は端末ごとに操作できます。"
     },
@@ -172,55 +125,21 @@ function catalog(locale: Locale): Product[] {
     {
       "title": "信頼した相手からは、自動で受信。",
       "text": "登録した端末からの自動受信は初期設定でオン。「すべての人」「信頼したデバイスのみ」の両方で使え、オフにすれば毎回確認できます。Huawei端末も、成功した受信履歴から登録できます。"
-    },
-    {
-      "title": "名前を変える、候補から隠す。",
-      "text": "端末アイコンを右クリックして、このMac上の名前を変更したり候補から隠したりできます。非表示の端末は設定から復元でき、受信の可否には影響しません。"
-    },
-    {
-      "title": "更新も、転送のあとに。",
-      "text": "自動更新を有効にすると、署名検証済みの更新を転送終了後にインストールして再起動し、通知で案内します。自動インストールをオフにすれば、新版を通知で確認できます。"
     }
   ],
   "notes": [
-    "DMGを開き、anDropをApplicationsへ移動して起動。Bluetooth・ローカルネットワーク・通知・保存先へのアクセスを必要に応じて許可してください。Apple Silicon・macOS 14以降向けで、Intel版はありません。macOS 14の実機動作は未検証です。",
-    "1.3.0のサンドボックス版で、OPPO Pad 4 ProとHuawei Pura 70・HarmonyOS 7との4 MiBファイル往復とハッシュ一致を確認。OPPO Find X9 Proは旧版でテスト済みですが、1.3.0での再試験は未実施です。ほかのメーカー・機種は未検証。対応は地域・OS・機種により異なります。",
+    "Apple Silicon・macOS 14以降向けで、Intel版はありません。macOS 14の実機動作は未検証です。",
+    "1.3.0のサンドボックス版で、OPPO Pad 4 ProとHuawei Pura 70・HarmonyOS 7との4 MiBファイル往復とハッシュ一致を確認。OPPO Find X9 Proは旧版でテスト済みですが、1.3.0での再試験は未実施です。対応は地域・OS・機種により異なります。",
     "anDropは华为分享のファイル共有を単独で行えるため、鸿蒙星河互联（Petal）での転送を終えてから終了することをおすすめします。共存は引き続き実験的です。起動中に送受信が失敗すると、終了して再試行するようポップアップで案内します。",
-    "1.3.2でHuawei転送の従来のファイル数・容量制限を撤廃。プロトコル・空き容量・相手機器による制約は残り、Huaweiの大量転送とHuawei・OPPOへの実機同時送信は未検証です。Google Quick Share・Wi-Fi Directには対応していません。",
-    "相手側の対応する共有機能と「すべての人に公開」を有効にしてください。公開設定は自動で切れることがあります。ゲストWi-Fiや端末間通信を遮断するネットワークでは転送できない場合があります。",
+    "Google Quick Share、Wi-Fi Direct、URL・テキスト共有には対応していません。Huaweiの大量転送と、HuaweiとOPPOへの実機同時送信は未検証です。",
+    "「すべての人に公開」は自動で切れることがあります。ゲストWi-Fiや端末間通信を遮断するネットワークでは転送できない場合があります。",
     "表示言語は簡体字中国語・英語。フォルダは先に圧縮し、同名ファイルは別々に送信してください。異なる端末への送信は並行できます。受信はほかの転送と同時には行いません。",
-    "送信先ギャラリーでのLive Photo認識やHDR/gainmapの保持は端末に依存し、未検証です。元の形式や撮影日時・位置情報を保って送りたい場合は、Finderの「サービス → Send Originals with anDrop」を使用してください。URL・テキスト共有には対応していません。",
+    "送信先ギャラリーでのLive Photo認識やHDR/gainmapの保持は端末に依存し、未検証です。",
     "画面は1.2.0の実際のアプリUIに架空のデータを入れた例です。表示されているすべてのメーカーやPCの互換性を示すものではありません。",
     "GPL-3.0-onlyのオープンソースです。Appleや端末メーカーの公式製品ではありません。"
   ],
-  "image": {
-    ...andropScreenshots.recipients,
-    "alt": "華為端末も表示するanDropの送信先選択画面。"
-  },
-  "gallery": [
-    {
-      "alt": "華為端末も表示するanDropの送信先選択画面。",
-      "caption": "华为分享と互传联盟の端末を、ひとつの一覧から。",
-      ...andropScreenshots.recipients
-    },
-    {
-      "alt": "HuaweiとOPPOに個別の送信進捗を表示するanDrop。",
-      "caption": "複数の相手に、進捗・取消・再試行をそれぞれ。",
-      ...andropScreenshots.sending
-    },
-    {
-      "alt": "Huaweiを受信履歴から信頼済み端末に追加する画面。",
-      "caption": "Huaweiも、受信履歴から信頼を登録。",
-      "portrait": true,
-      ...andropScreenshots.trusted
-    },
-    {
-      "alt": "保存先・言語・自動更新などを表示するanDropの設定画面。",
-      "caption": "受信範囲・非表示端末・自動更新を設定。",
-      "portrait": true,
-      ...andropScreenshots.settings
-    }
-  ],
+  "image": andropGallery[0],
+  "gallery": andropGallery,
   "motif": "Mac ↔ Phone",
   "visualLabel": "LOCAL FILES. BUILT-IN SHARING.",
   "tone": "mint"

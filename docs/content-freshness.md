@@ -4,7 +4,7 @@ Checked on **2026-12-06 (JST)** unless noted. Versions come from public distribu
 
 | Product | Version | Source |
 | --- | --- | --- |
-| anDrop | 1.3.8 | [Published release](https://github.com/TakeruF/androp/releases/tag/v1.3.8), [tagged manual](https://github.com/TakeruF/androp/blob/v1.3.8/README.en.md) |
+| anDrop | 1.4.0 (2026-12-28) | [Published release](https://github.com/TakeruF/androp/releases/tag/v1.4.0), [compatibility](https://github.com/TakeruF/androp/blob/main/docs/compatibility.en.md), [test records](https://github.com/TakeruF/androp/blob/main/docs/testing.en.md) |
 | Nagi | Android 1.7.1 | [Google Play](https://play.google.com/store/apps/details?id=com.takeruf.nagi&hl=en) |
 | Token Meter | 1.3.1 | [Published release](https://github.com/TakeruF/token_meter/releases/tag/v1.3.1) |
 | InApp Alt Tab | 1.2.1 | [Published release](https://github.com/TakeruF/inapp-alt-tab/releases/tag/v1.2.1) |

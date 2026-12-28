@@ -53,15 +53,15 @@ function featuredProjects(locale: Locale) {
     },
     {
       name: "anDrop",
-      headline: "安卓互传も、华为分享も、Macで。",
+      headline: "Xiaomiも、OPPOも、Huaweiも。Macと直接ファイル共有。",
       description:
-        "互传联盟と华为分享に正式対応。Macと対応スマートフォン・タブレットの間でファイルを双方向に共有。スマホ側の追加アプリやアカウント登録は不要です。",
-      platforms: ["macOS 14+", "Apple Silicon", "1.3.8"],
+        "対応スマートフォン・タブレットの標準の共有機能で、Macとファイルを双方向に送受信。スマホ側の追加アプリやアカウント登録は不要です。ファイルは同じWi-Fiの中で直接届きます。",
+      platforms: ["macOS 14+", "Apple Silicon", "1.4.0"],
       url: "/projects/androp",
-      image: `/projects/androp-120-recipients-${locale === "zh" ? "zh" : "en"}.webp`,
-      alt: "華為端末も表示するanDropの送信先選択画面。",
-      width: 920,
-      height: locale === "zh" ? 756 : 816,
+      image: `/projects/androp-140-recipients-${locale === "zh" ? "zh" : "en"}.webp`,
+      alt: "MacのanDropで、Huawei・OPPO・Xiaomiのスマートフォンから送信先を選ぶ画面。",
+      width: 1600,
+      height: 1000,
       links: [
         {
           label: "Download",
