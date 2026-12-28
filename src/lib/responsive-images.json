@@ -209,6 +209,246 @@
       }
     ]
   },
+  "/projects/androp-140-receiving-en.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-140-receiving-en-56125a7cfa7f-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-140-receiving-en-56125a7cfa7f-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-140-receiving-en-56125a7cfa7f-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-140-receiving-en-56125a7cfa7f-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-140-receiving-en-56125a7cfa7f-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-140-receiving-en-56125a7cfa7f-1600.webp"
+      }
+    ]
+  },
+  "/projects/androp-140-receiving-zh.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-140-receiving-zh-4c9c91f14531-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-140-receiving-zh-4c9c91f14531-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-140-receiving-zh-4c9c91f14531-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-140-receiving-zh-4c9c91f14531-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-140-receiving-zh-4c9c91f14531-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-140-receiving-zh-4c9c91f14531-1600.webp"
+      }
+    ]
+  },
+  "/projects/androp-140-recipients-en.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-140-recipients-en-ab73ebfb8c0e-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-140-recipients-en-ab73ebfb8c0e-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-140-recipients-en-ab73ebfb8c0e-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-140-recipients-en-ab73ebfb8c0e-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-140-recipients-en-ab73ebfb8c0e-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-140-recipients-en-ab73ebfb8c0e-1600.webp"
+      }
+    ]
+  },
+  "/projects/androp-140-recipients-zh.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-140-recipients-zh-90d048f0bd34-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-140-recipients-zh-90d048f0bd34-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-140-recipients-zh-90d048f0bd34-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-140-recipients-zh-90d048f0bd34-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-140-recipients-zh-90d048f0bd34-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-140-recipients-zh-90d048f0bd34-1600.webp"
+      }
+    ]
+  },
+  "/projects/androp-140-sending-en.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-140-sending-en-954b509401e7-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-140-sending-en-954b509401e7-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-140-sending-en-954b509401e7-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-140-sending-en-954b509401e7-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-140-sending-en-954b509401e7-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-140-sending-en-954b509401e7-1600.webp"
+      }
+    ]
+  },
+  "/projects/androp-140-sending-zh.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-140-sending-zh-e99dbf63b921-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-140-sending-zh-e99dbf63b921-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-140-sending-zh-e99dbf63b921-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-140-sending-zh-e99dbf63b921-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-140-sending-zh-e99dbf63b921-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-140-sending-zh-e99dbf63b921-1600.webp"
+      }
+    ]
+  },
+  "/projects/androp-141-settings-en.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-141-settings-en-5dbbdaf4c90b-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-141-settings-en-5dbbdaf4c90b-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-141-settings-en-5dbbdaf4c90b-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-141-settings-en-5dbbdaf4c90b-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-141-settings-en-5dbbdaf4c90b-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-141-settings-en-5dbbdaf4c90b-1600.webp"
+      }
+    ]
+  },
+  "/projects/androp-141-settings-zh.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/androp-141-settings-zh-1014320fafa8-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/androp-141-settings-zh-1014320fafa8-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/androp-141-settings-zh-1014320fafa8-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/androp-141-settings-zh-1014320fafa8-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/_responsive/androp-141-settings-zh-1014320fafa8-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/_responsive/androp-141-settings-zh-1014320fafa8-1600.webp"
+      }
+    ]
+  },
   "/projects/androp-recipients.webp": {
     "width": 920,
     "height": 544,
