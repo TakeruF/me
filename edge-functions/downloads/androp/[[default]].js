@@ -18,10 +18,14 @@ export async function onRequest({ request }) {
   }
 
   const origin = root + file;
-  const fallback = () => new Response(null, {
+  const redirectToAsset = () => new Response(null, {
     status: 302,
     headers: { Location: origin, "Cache-Control": "no-store" },
   });
+  // EdgeOne overwrites Content-Length with 0 on synthesized HEAD responses.
+  // Let metadata probes follow the permanent asset URL. GET stays on this site.
+  if (method === "HEAD") return redirectToAsset();
+
   const range = request.headers.get("Range");
   let response;
   try {
@@ -31,7 +35,7 @@ export async function onRequest({ request }) {
       redirect: "follow",
     });
   } catch {
-    return fallback();
+    return redirectToAsset();
   }
   const size = packages.get(file);
   if (response.status === 416) {
@@ -41,7 +45,7 @@ export async function onRequest({ request }) {
   const contentRange = response.headers.get("Content-Range");
   if (partial ? !range || !contentRange?.endsWith(`/${size}`)
     : response.status !== 200 || Number(response.headers.get("Content-Length")) !== size) {
-    return fallback();
+    return redirectToAsset();
   }
   const headers = new Headers({
     "Content-Disposition": `attachment; filename="${file}"`,
@@ -53,5 +57,5 @@ export async function onRequest({ request }) {
   if (partial) headers.set("Content-Range", contentRange);
   const length = response.headers.get("Content-Length");
   if (length) headers.set("Content-Length", length);
-  return new Response(method === "HEAD" ? null : response.body, { status: response.status, headers });
+  return new Response(response.body, { status: response.status, headers });
 }
