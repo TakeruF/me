@@ -83,7 +83,7 @@ const originalScript = f1.match(/<script>([\s\S]*?)<\/script>/)[1];
 let checked = 0;
 for (const locale of locales) {
  const pages = ['index.html', 'work.html', ...readdirSync(`out/${locale}/projects`).filter(p=>p.endsWith('.html')&&p!=='hanlu.html'&&!['flight-market.html','japan-rail-mcp.html'].includes(p)).map(p=>`projects/${p}`)];
- assert.equal(pages.length, 17);
+ assert.equal(pages.length, 16);
  for (const page of pages) {
   const html = read(`out/${locale}/${page}`);
   assert.ok(html.includes(`<html lang="${locale==='zh'?'zh-CN':locale}"`), `${locale}/${page} document language`);
@@ -168,6 +168,11 @@ for (const locale of locales) {
  assert.ok(!/Markdown Docs|mddocs-five|markdown-docs/.test(work), `${locale} retired Markdown Docs absent`);
  assert.ok(!existsSync(`out/${locale}/projects/markdown-docs.html`), `${locale} retired Markdown Docs route absent`);
  const renderedWork = work.match(/<body[^>]*>([\s\S]*?)<script/)[1];
+ const everyday = renderedWork.match(/<section[^>]*id="everyday"[^>]*>([\s\S]*?)<\/section>/)[1];
+ assert.equal(everyday.includes('自动折叠通知'), locale === 'zh', `${locale}: notification tool listing`);
+ assert.equal(everyday.includes('href="https://github.com/TakeruF/oppo-collapse-notifications"'), locale === 'zh', `${locale}: notification tool link`);
+ assert.ok(!work.includes('waseda-portal-mcp'));
+ assert.ok(!existsSync(`out/${locale}/projects/waseda-portal-mcp.html`));
  assert.ok(!work.includes('MAGcup'));
  assert.ok(work.includes(locale === 'ja' ? '英単語マスター' : 'Eitango Master'));
  assert.ok(read(`out/${locale}/404.html`).includes(`href="/${locale}/work"`), `${locale} 404 work link`);
@@ -233,7 +238,7 @@ for (const locale of locales) {
  assert.ok(!/TokenMeterSetup|USERPROFILE|credentials\.json/.test(tokenPrivacy), `${locale} macOS-only Token Meter privacy policy`);
  assert.ok(!read(`out/${locale}/projects/token-meter.html`).includes('takeruf.github.io/token_meter'));
 }
-assert.equal((read('out/sitemap.xml').match(/<url>/g)||[]).length,100);
+assert.equal((read('out/sitemap.xml').match(/<url>/g)||[]).length,96);
 assert.ok(read('out/projects/androp/privacy.html').includes('/en/projects/androp/privacy'));
 assert.ok(read('out/nagi.html').includes('0;url=/en/projects/nagi'));
 assert.ok(read('out/nagi.html').includes('navigator.languages'));

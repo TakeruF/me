@@ -2,7 +2,7 @@ import { localize, localizedMetadata, type LocaleProps } from "@/lib/i18n";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { categories, categoryIds, productHref, workProducts } from "@/lib/products";
+import { categories, categoryIds, productHref, workProductsFor } from "@/lib/products";
 
 export async function generateMetadata({ params }: LocaleProps): Promise<Metadata> {
   const { lang: locale } = await params;
@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: LocaleProps): Promise<Metadat
 
 export default async function WorkPage({ params }: LocaleProps) {
   const { lang: locale } = await params;
+  const workProducts = workProductsFor(locale);
   return localize(
     locale,
     <>

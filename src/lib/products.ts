@@ -34,7 +34,7 @@ export type Product = {
   motif: string;
   visualLabel: string;
   tone: string;
-  workState?: "hidden" | "under-development";
+  workState?: "hidden" | "under-development" | "unpublished";
 };
 
 export const categories = [
@@ -77,7 +77,7 @@ function catalog(locale: Locale): Product[] {
   ];
   const perAppList = perAppScreenshot(locale, "list", "アプリごとの表示言語を一覧で確認");
 
-  return [
+  const entries: Product[] = [
 {
   "slug": "androp",
   "name": "anDrop",
@@ -883,6 +883,7 @@ function catalog(locale: Locale): Product[] {
   {
     slug: "waseda-portal-mcp",
     name: "Waseda Portal MCP",
+    workState: "unpublished",
     category: "Open source & MCP",
     eyebrow: "A CLEARER VIEW OF YOUR CLASSES",
     headline: "授業の情報を、見つけやすく。",
@@ -999,6 +1000,7 @@ function catalog(locale: Locale): Product[] {
     tone: "mint",
   },
   ];
+  return entries.filter((product) => product.workState !== "unpublished");
 }
 
 export const products = catalog("en");
@@ -1015,6 +1017,23 @@ export const workProducts = products.filter(
   (product) => product.workState !== "hidden",
 );
 
+type WorkItem = Pick<Product, "slug" | "name" | "category" | "headline" | "platforms" | "workState">;
+
+export function workProductsFor(locale: Locale): WorkItem[] {
+  if (locale !== "zh") return workProducts;
+
+  return [
+    ...workProducts,
+    {
+      slug: "oppo-collapse-notifications",
+      name: "自动折叠通知",
+      category: "Everyday tools",
+      headline: "打开通知中心时，自动收起一条展开的通知。",
+      platforms: "ColorOS 17 · Android 13+",
+    },
+  ];
+}
+
 export function hasDetailPage(product: Product) {
   return (
     product.slug !== "f1-harmony" &&
@@ -1025,6 +1044,7 @@ export function hasDetailPage(product: Product) {
 }
 
 export function productHref(slug: string) {
+  if (slug === "oppo-collapse-notifications") return "https://github.com/TakeruF/oppo-collapse-notifications";
   if (slug === "hanlu") return "https://hanlu.app/about";
   if (slug === "hanlu-dict") return "https://dict.hanlu.app/about";
   if (slug === "f1-harmony") return "https://takeruf.github.io/f1-harmony/";
