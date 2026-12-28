@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/androp/beta", "destination": "/zh/projects/androp/beta", "statusCode": 302 },
+    { "source": "/androp/beta/", "destination": "/zh/projects/androp/beta", "statusCode": 302 }
+  ],
   "headers": [
     {
       "source": "/*",

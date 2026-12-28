@@ -238,6 +238,28 @@ assert.ok(read('out/projects/androp/privacy.html').includes('/en/projects/androp
 assert.ok(read('out/nagi.html').includes('0;url=/en/projects/nagi'));
 assert.ok(read('out/nagi.html').includes('navigator.languages'));
 assert.ok(read('out/androp.html').includes('0;url=/en/projects/androp'));
+// The short beta link always lands in Chinese, including for non-Chinese browsers.
+const beta = JSON.parse(read('src/lib/androp-beta.json'));
+const rules = JSON.parse(read('edgeone.json')).redirects;
+for (const source of ['/androp/beta', '/androp/beta/']) {
+ const redirect = rules.find(rule => rule.source === source);
+ assert.equal(redirect?.destination, '/zh/projects/androp/beta');
+ assert.equal(redirect?.statusCode, 302);
+}
+assert.deepEqual(beta.packages.map(item => item.arch).sort(), ['arm64', 'x86_64']);
+for (const locale of locales) {
+ const page = read(`out/${locale}/projects/androp/beta.html`);
+ assert.ok(page.includes(`href="mailto:support@takeruf.com?subject=anDrop%20Beta%20${beta.build}"`));
+ assert.ok(page.includes('>takeruf</span>'));
+ assert.ok(page.includes('name="robots" content="noindex, nofollow"'));
+ assert.ok(page.includes(`rel="canonical" href="https://takeruf.com/${locale}/projects/androp/beta"`));
+ for (const pkg of beta.packages) {
+  const file = `anDrop-${beta.version}-${beta.build}-${pkg.arch}.dmg`;
+  assert.ok(page.includes(`href="/downloads/androp/${file}"`) && page.includes(`download="${file}"`));
+  assert.match(pkg.sha256, /^[a-f0-9]{64}$/);
+  assert.ok(page.includes(pkg.sha256));
+ }
+}
 assert.ok(read('out/androp.html').includes('navigator.languages'));
 for (const locale of locales) {
  const html = read(`out/${locale}/projects/nagi.html`);
