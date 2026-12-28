@@ -90,6 +90,12 @@ The privacy policy is published at `/{en,ja,zh,ko}/projects/androp/privacy`, lin
 
 anDrop is listed under Everyday tools and at `/{en,ja,zh,ko}/projects/androp`, with GitHub Releases as its download destination. The short URL `/androp` redirects to the product page using the browser language, with English as the fallback, while retaining the query string and fragment. It uses the shared story layout (`product-stories.json`) like Token Meter and Nagi. Copy covers 1.4.0, including Xiaomi Share, optional Photos import and removal of successfully imported received copies, and original-file sending. Physical-test scope remains dated to the tested build: the Redmi K90 Pro Max result comes from a contributor's development build, not a 1.4.0 release retest. The four app views use fictional data and remain labeled as 1.2.0 captures. Chinese pages use the Simplified Chinese app captures; English, Japanese and Korean pages use the English captures. See [image sources and rights](docs/androp-assets.md).
 
+### anDrop beta
+
+`/androp/beta` redirects to `/zh/projects/androp/beta` in every browser language. The four localized pages are excluded from indexing and the sitemap. The download buttons use `/downloads/androp/` and the EdgeOne function streams the two DMGs from the [site prerelease](https://github.com/TakeruF/me/releases/tag/androp-beta-14149). This leaves the stable anDrop release and Sparkle feed unchanged.
+
+For a new beta, publish the versioned DMGs first. Update `src/lib/androp-beta.json` and the matching download allowlist in `edge-functions/downloads/androp/[[default]].js` together. Check both public downloads against the SHA-256 values after deployment.
+
 ## Static image and security pipeline
 
 `npm run dev`, `npm run build`, and `npm run build:edgeone` prepare responsive WebP variants from the original assets with Sharp. `src/lib/responsive-images.json` records the generated sizes; `public/_responsive/` is generated and ignored. Keep the original images, regenerate the manifest when replacing them, and deploy the complete export. The shared image component emits native `srcset`/`sizes` without an image server.
