@@ -2,7 +2,7 @@ import { localize, localizedMetadata, type LocaleProps } from "@/lib/i18n";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { categories, categoryIds, productHref, workProductsFor } from "@/lib/products";
+import { categories, categoryIds, productHref, workItems } from "@/lib/products";
 
 export async function generateMetadata({ params }: LocaleProps): Promise<Metadata> {
   const { lang: locale } = await params;
@@ -16,7 +16,6 @@ export async function generateMetadata({ params }: LocaleProps): Promise<Metadat
 
 export default async function WorkPage({ params }: LocaleProps) {
   const { lang: locale } = await params;
-  const workProducts = workProductsFor(locale);
   return localize(
     locale,
     <>
@@ -30,7 +29,7 @@ export default async function WorkPage({ params }: LocaleProps) {
             {categories.map((category, index) => (
               <a href={`#${categoryIds[index]}`} key={category}>
                 {category}
-                <span>{workProducts.filter((p) => p.category === category).length}</span>
+                <span>{workItems.filter((p) => p.category === category).length}</span>
               </a>
             ))}
           </nav>
@@ -46,7 +45,7 @@ export default async function WorkPage({ params }: LocaleProps) {
               <h2 id={`title-${categoryIds[index]}`}>{category}</h2>
             </div>
             <div className="catalog-list">
-              {workProducts
+              {workItems
                 .filter((p) => p.category === category)
                 .map((product) => {
                   const underDevelopment = product.workState === "under-development";

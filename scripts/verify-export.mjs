@@ -169,8 +169,9 @@ for (const locale of locales) {
  assert.ok(!existsSync(`out/${locale}/projects/markdown-docs.html`), `${locale} retired Markdown Docs route absent`);
  const renderedWork = work.match(/<body[^>]*>([\s\S]*?)<script/)[1];
  const everyday = renderedWork.match(/<section[^>]*id="everyday"[^>]*>([\s\S]*?)<\/section>/)[1];
- assert.equal(everyday.includes('自动折叠通知'), locale === 'zh', `${locale}: notification tool listing`);
- assert.equal(everyday.includes('href="https://github.com/TakeruF/oppo-collapse-notifications"'), locale === 'zh', `${locale}: notification tool link`);
+ const notificationName = { zh: '自动折叠通知', ja: '通知をたたむ', en: 'Collapse Notifications', ko: '알림 자동 접기' };
+ assert.ok(everyday.includes(`<h3>${notificationName[locale]}</h3>`), `${locale}: notification tool listing`);
+ assert.ok(everyday.includes('href="https://github.com/TakeruF/oppo-collapse-notifications"'), `${locale}: notification tool link`);
  assert.ok(!work.includes('waseda-portal-mcp'));
  assert.ok(!existsSync(`out/${locale}/projects/waseda-portal-mcp.html`));
  assert.ok(!work.includes('MAGcup'));

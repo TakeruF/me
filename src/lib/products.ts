@@ -1019,20 +1019,16 @@ export const workProducts = products.filter(
 
 type WorkItem = Pick<Product, "slug" | "name" | "category" | "headline" | "platforms" | "workState">;
 
-export function workProductsFor(locale: Locale): WorkItem[] {
-  if (locale !== "zh") return workProducts;
-
-  return [
-    ...workProducts,
-    {
-      slug: "oppo-collapse-notifications",
-      name: "自动折叠通知",
-      category: "Everyday tools",
-      headline: "打开通知中心时，自动收起一条展开的通知。",
-      platforms: "ColorOS 17 · Android 13+",
-    },
-  ];
-}
+export const workItems: WorkItem[] = [
+  ...workProducts,
+  {
+    slug: "oppo-collapse-notifications",
+    name: "通知をたたむ",
+    category: "Everyday tools",
+    headline: "通知欄を開くと、展開中の通知を1件自動でたたみます。",
+    platforms: "ColorOS 17 · Android 13+",
+  },
+];
 
 export function hasDetailPage(product: Product) {
   return (
