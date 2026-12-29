@@ -134,13 +134,16 @@ for (const locale of locales) {
  assert.ok(read('out/sitemap.xml').includes(`https://takeruf.com/${locale}/projects/inapp-alt-tab`));
  const publishedVersions = {
   'androp': '1.4.0', 'nagi': '1.7.1', 'token-meter': '1.4.2',
-  'inapp-alt-tab': '1.2.1', 'per-app-language': '1.1.0',
+  'inapp-alt-tab': '1.3.0', 'per-app-language': '1.1.0',
   'furigana-keyboard': '1.0.0-rc.5', 'ai-dict': '0.4.0',
  };
  for (const [slug, version] of Object.entries(publishedVersions)) {
   const html = read(`out/${locale}/projects/${slug}.html`);
   assert.ok(html.includes(version), `${locale}/${slug} published version ${version}`);
  }
+ assert.ok(inapp.includes(`inapp-130-${locale}-`), `${locale} InApp setup image`);
+ const updateCopy = { ja: '1日1回', en: 'checks daily', zh: '每天检查一次', ko: '하루에 한 번' };
+ assert.ok(inapp.includes(updateCopy[locale]), `${locale} InApp update frequency`);
  assert.ok(inapp.includes('Developer ID'), `${locale} InApp signed distribution`);
  const home = read(`out/${locale}/index.html`);
  assert.ok(homeVersions(home), `${locale} homepage app versions`);

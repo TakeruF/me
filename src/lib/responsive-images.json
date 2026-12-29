@@ -991,6 +991,110 @@
       }
     ]
   },
+  "/projects/inapp-130-en.png": {
+    "width": 1040,
+    "height": 990,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/inapp-130-en-60f48dc2686a-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/inapp-130-en-60f48dc2686a-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/inapp-130-en-60f48dc2686a-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/inapp-130-en-60f48dc2686a-960.webp"
+      },
+      {
+        "width": 1040,
+        "src": "/_responsive/inapp-130-en-60f48dc2686a-1040.webp"
+      }
+    ]
+  },
+  "/projects/inapp-130-ja.png": {
+    "width": 1040,
+    "height": 990,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/inapp-130-ja-4ad7ee442526-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/inapp-130-ja-4ad7ee442526-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/inapp-130-ja-4ad7ee442526-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/inapp-130-ja-4ad7ee442526-960.webp"
+      },
+      {
+        "width": 1040,
+        "src": "/_responsive/inapp-130-ja-4ad7ee442526-1040.webp"
+      }
+    ]
+  },
+  "/projects/inapp-130-ko.png": {
+    "width": 1040,
+    "height": 962,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/inapp-130-ko-732453a7b7f0-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/inapp-130-ko-732453a7b7f0-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/inapp-130-ko-732453a7b7f0-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/inapp-130-ko-732453a7b7f0-960.webp"
+      },
+      {
+        "width": 1040,
+        "src": "/_responsive/inapp-130-ko-732453a7b7f0-1040.webp"
+      }
+    ]
+  },
+  "/projects/inapp-130-zh.png": {
+    "width": 1040,
+    "height": 934,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/_responsive/inapp-130-zh-a696d7a798e8-320.webp"
+      },
+      {
+        "width": 480,
+        "src": "/_responsive/inapp-130-zh-a696d7a798e8-480.webp"
+      },
+      {
+        "width": 640,
+        "src": "/_responsive/inapp-130-zh-a696d7a798e8-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/_responsive/inapp-130-zh-a696d7a798e8-960.webp"
+      },
+      {
+        "width": 1040,
+        "src": "/_responsive/inapp-130-zh-a696d7a798e8-1040.webp"
+      }
+    ]
+  },
   "/projects/inapp-alt-tab.webp": {
     "width": 2940,
     "height": 1912,

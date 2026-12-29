@@ -482,6 +482,20 @@ a.repo-row:hover { background: var(--subtle); }
   overflow: hidden;
   border-radius: 24px;
 }
+.tone-coral {
+  background: linear-gradient(145deg, #fff2e9, #ffb6aa);
+}
+.product-art.tone-coral img {
+  width: min(100%, 520px);
+  max-height: none;
+  flex-shrink: 0;
+  border-radius: 16px;
+  box-shadow: 0 16px 42px #6830272b, 0 1px 4px #68302720;
+}
+.product-art.tone-coral {
+  height: auto;
+  padding: clamp(20px, 5vw, 72px) clamp(12px, 3vw, 48px);
+}
 .tone-blue {
   background: #edf0fb;
 }

@@ -240,7 +240,7 @@ function catalog(locale: Locale): Product[] {
   "eyebrow": "SAME APP. NEXT WINDOW.",
   "headline": "同じアプリの、次のウィンドウへ。",
   "description": "Wordの文書をいくつも開いているときも、Option + Tabで次のウィンドウへ。いま使っているアプリの中だけを切り替える、macOSの小さなメニューバーアプリです。",
-  "platforms": "macOS 13+ · Apple Silicon / Intel · 1.2.1",
+  "platforms": "macOS 13+ · Apple Silicon / Intel · 1.3.0",
   "primary": {
     "label": "Mac版をダウンロード",
     "href": "https://github.com/TakeruF/inapp-alt-tab/releases/latest"
@@ -258,29 +258,29 @@ function catalog(locale: Locale): Product[] {
     },
     {
       "title": "メニューバーから、必要なときに。",
-      "text": "一時停止・再開、設定、ログイン時の起動をメニューバーから操作。最小化したウィンドウも復元して切り替えます。Command + Tabはそのまま使えます。"
+      "text": "一時停止や再開、ログイン時の起動、アップデートの確認はメニューバーから。設定画面では、標準のコーラルを含む7色からアプリアイコンを選べます。"
     },
     {
       "title": "ウィンドウ操作に、必要な権限だけ。",
-      "text": "アクセシビリティ権限でウィンドウを切り替えます。画面収録の権限は不要。入力した文字や文書の内容を収集・保存せず、ネットワーク通信も行いません。"
+      "text": "ウィンドウの切り替えはMac内で完結します。画面収録の権限は不要で、入力した文字や文書の内容も保存しません。更新の確認とダウンロード時にGitHubに接続します。"
     }
   ],
   "notes": [
-    "macOS 13以降に対応。Universal版をApplicationsフォルダに移し、システム設定の「プライバシーとセキュリティ → アクセシビリティ」で許可してください。",
+    "macOS 13以降に対応。ZIPを展開し、アプリを「アプリケーション」に移動してください。初回は設定画面のボタンから操作を許可します。macOS 27.3以降で「アプリを選択」が表示されたら、切り替えたいアプリを選んでください。",
     "日本語・英語・中国語（簡体字 / 繁体字）・韓国語に対応。macOSの優先言語とアプリごとの言語設定に従います。",
-    "配布版はDeveloper ID署名・Apple公証済みです。ZIPを展開してApplicationsへ移動してください。古いアドホック署名版から更新する場合は、アクセシビリティの許可を登録し直す必要がある場合があります。",
+    "配布版はDeveloper ID署名・Apple公証済みです。1.2.1以前からは手動で入れ替えてください。1.3.0からは標準で1日1回更新を確認し、インストール前に確認を求めます。自動確認はメニューバーでオフにできます。",
     "アプリ内のタブは対象外です。切り替え可能なウィンドウが1つ以下なら何もせず、モーダルダイアログやシートが開いている間は切り替えを停止します。",
     "別のSpaceやフルスクリーンのウィンドウにも、全画面を保ったまま切り替えられます。Intelでの実行、複数モニター、Split Viewは未検証です。AltTabなどと競合する場合は、そちらのOption + Tab設定を変更してください。"
   ],
   "image": {
-    "src": "/projects/inapp-alt-tab.webp",
-    "alt": "Wordの文書ウィンドウとInApp Alt Tabの設定画面",
-    "width": 2940,
-    "height": 1912
+    "src": `/projects/inapp-130-${locale}.png`,
+    "alt": "InApp Alt Tabの設定画面。切り替え用のショートカットと7色のアイコン。",
+    "width": 1040,
+    "height": { ja: 990, en: 990, zh: 934, ko: 962 }[locale]
   },
   "motif": "⌥ Tab",
   "visualLabel": "STAY IN YOUR APP. KEEP YOUR FLOW.",
-  "tone": "blue"
+  "tone": "coral"
 },
   {
     slug: "pdf-organizer",
@@ -1004,13 +1004,13 @@ function catalog(locale: Locale): Product[] {
 }
 
 export const products = catalog("en");
-const chineseProducts = catalog("zh");
+const productsByLocale = { en: products, ja: catalog("ja"), zh: catalog("zh"), ko: catalog("ko") };
 
 export function productPath(slug: string) {
   return `/projects/${slug}`;
 }
 export function findProduct(slug: string, locale: Locale) {
-  return (locale === "zh" ? chineseProducts : products).find((product) => product.slug === slug);
+  return productsByLocale[locale].find((product) => product.slug === slug);
 }
 
 export const workProducts = products.filter(
