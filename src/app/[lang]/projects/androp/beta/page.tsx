@@ -20,7 +20,8 @@ const copy = {
     setup: "打开 DMG，将 anDrop 拖到「应用程序」文件夹。若已安装，请先退出旧版。",
     suite: "请先完成 vivo 办公套件中的传输。在 anDrop 菜单栏选择「暂停 vivo 办公套件…」并确认，套件连接会暂时断开。暂停不限时，传输结束后也不会自动恢复。可在菜单栏选择「恢复 vivo 办公套件…」并确认，或在「设置」→「传输」中点「立即恢复」。退出 anDrop 时，套件会自动恢复。",
     test: "请在同一可信 Wi-Fi 下测试，临时配对码会以明文传输。在手机「互传」中打开连接电脑页面，再在 Mac 上选择手机发送文件。接收时先关闭设备选择窗口，在传输窗口点「允许一次」，再确认接收文件。",
-    note: "vivo 和 iQOO 互传仍在测试中，尚未完成真机验证。遇到问题时，可在「设置」的「开发者模式」中导出脱敏日志。",
+    changes: "改进了 vivo 和 iQOO 的设备发现。华为分享现在每批最多发送 100 个文件，接收时也支持分批传输。",
+    note: "vivo 和 iQOO 互传仍在测试中。如果列表里没有手机，可从「设置」的「开发者模式」导出诊断报告。分享前请先检查报告内容。",
     hashes: "校验文件", support: "测试反馈", back: "返回 anDrop",
     wechat: "微信号", copy: "复制微信号", copied: "已复制", manual: "请手动复制",
   },
@@ -35,7 +36,8 @@ const copy = {
     setup: "DMG を開き、anDrop を「アプリケーション」にドラッグします。旧版が起動中の場合は先に終了してください。",
     suite: "vivo 办公套件での転送を終えてから、anDrop のメニューバーで「暂停 vivo 办公套件…」を選び、確認すると接続が切れます。一時停止に時間制限はなく、転送後も続きます。再開するにはメニューの「恢复 vivo 办公套件…」で確認するか、設定の「传输」で「立即恢复」を押してください。anDrop を終了すると自動で復帰します。",
     test: "一時ペアリングコードは平文で送信されます。信頼できる同じ Wi-Fi に接続し、スマホの「互传」で PC 接続画面を開き、Mac から送信先を選んでください。受信時は送信先一覧を閉じ、転送画面で一度だけ許可してからファイルを確認します。",
-    note: "vivo・iQOO での実機確認はまだ完了していません。問題が発生したら設定の開発者モードから匿名化したログを書き出せます。",
+    changes: "vivo・iQOO の検出条件を見直しました。华为分享では一度に選んだファイルを最大100件ずつに分けて送信し、分割受信にも対応しました。",
+    note: "vivo・iQOO での実機確認はまだ完了していません。送信先にスマホが出ない場合は、設定の開発者モードから診断レポートを書き出し、内容を確認してから共有してください。",
     hashes: "ファイルの検証", support: "フィードバック", back: "anDrop に戻る",
     wechat: "WeChat ID", copy: "WeChat ID をコピー", copied: "コピーしました", manual: "手動でコピーしてください",
   },
@@ -50,7 +52,8 @@ const copy = {
     setup: "Quit any earlier version, open the DMG and drag anDrop into Applications.",
     suite: "Finish any transfers in vivo Office Kit first. Choose Pause vivo Office Kit… in anDrop’s menu bar and confirm to disconnect it. It stays paused even after transfers finish. To reconnect, choose Resume vivo Office Kit… and confirm, or click Resume Now in Settings → Transfers. Quitting anDrop also restores the connection service.",
     test: "Use the same trusted Wi-Fi network. The temporary pairing code is sent in plain text. To send, open the PC connection screen in vivo Share and select the phone on your Mac. To receive, close the recipient picker, choose Allow Once in Transfers, then confirm the files.",
-    note: "Transfers with vivo and iQOO phones still need testing on real devices. If something goes wrong, export a redacted log from Developer Mode in Settings.",
+    changes: "This build improves discovery for vivo and iQOO phones. Huawei Share sends up to 100 files per batch and can receive transfers in multiple batches.",
+    note: "Testing on vivo and iQOO phones is still in progress. If your phone is missing from the list, export a diagnostic report from Developer Mode in Settings. Review it before sharing.",
     hashes: "Verify files", support: "Beta feedback", back: "Back to anDrop",
     wechat: "WeChat ID", copy: "Copy WeChat ID", copied: "Copied", manual: "Please copy manually",
   },
@@ -65,7 +68,8 @@ const copy = {
     setup: "이전 버전을 종료한 후 DMG를 열고 anDrop을 응용 프로그램 폴더로 드래그하세요.",
     suite: "vivo 오피스 키트에서 진행 중인 전송을 먼저 마치세요. anDrop 메뉴 막대에서 Pause vivo Office Kit…을 선택하고 확인하면 연결이 끊깁니다. 전송이 끝나도 시간 제한 없이 일시 정지가 유지됩니다. 메뉴에서 Resume vivo Office Kit…을 선택하고 확인하거나 설정 → 전송에서 Resume Now를 누르세요. anDrop을 종료하면 서비스가 자동으로 재개됩니다.",
     test: "임시 페어링 코드가 평문으로 전송되므로 신뢰할 수 있는 동일한 Wi-Fi에 연결하세요. 휴대폰의 vivo Share에서 PC 연결 화면을 열고 Mac에서 휴대폰을 선택하세요. 수신할 때는 기기 선택 창을 닫고 전송 창에서 한 번 허용한 다음 파일을 확인하세요.",
-    note: "vivo 및 iQOO 실기기에서의 테스트는 아직 완료되지 않았습니다. 문제가 발생하면 설정의 개발자 모드에서 개인정보를 제외한 로그를 내보낼 수 있습니다.",
+    changes: "vivo와 iQOO 기기 검색 조건을 개선했습니다. Huawei Share로 여러 파일을 보낼 때는 최대 100개씩 나누어 전송하며, 여러 묶음으로 나뉜 파일도 받을 수 있습니다.",
+    note: "vivo와 iQOO 실기기 테스트는 아직 진행 중입니다. 목록에 휴대폰이 표시되지 않으면 설정의 개발자 모드에서 진단 보고서를 내보내세요. 공유하기 전에 내용을 확인해 주세요.",
     hashes: "파일 확인", support: "베타 피드백", back: "anDrop으로 돌아가기",
     wechat: "WeChat ID", copy: "WeChat ID 복사", copied: "복사됨", manual: "직접 복사해 주세요",
   },
@@ -143,6 +147,7 @@ export default async function Beta({ params }: LocaleProps) {
       <div className={styles.more}>
         <details>
           <summary>{text.install}<ChevronDown size={18} aria-hidden="true" /></summary>
+          <p>{text.changes}</p>
           <p>{text.setup}</p>
           <p>{text.suite}</p>
           <p>{text.test}</p>
