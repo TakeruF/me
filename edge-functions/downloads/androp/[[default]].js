@@ -1,7 +1,9 @@
 // Serve only the notarized beta downloads. Never forward client cookies or
 // credentials to GitHub, and never cache a temporary release-assets URL.
-const root = "https://github.com/TakeruF/me/releases/download/androp-beta-14152/";
+const root = "https://github.com/TakeruF/me/releases/download/androp-beta-14153/";
 const packages = new Map([
+  ["anDrop-1.4.1-14153-arm64.dmg", 37165671],
+  ["anDrop-1.4.1-14153-x86_64.dmg", 38725247],
   ["anDrop-1.4.1-14152-arm64.dmg", 31485668],
   ["anDrop-1.4.1-14152-x86_64.dmg", 32617225],
   ["anDrop-1.4.1-14151-arm64.dmg", 31471121],
@@ -25,7 +27,7 @@ export async function onRequest({ request }) {
 
   // Keep previously issued links usable on cached copies of the beta page.
   const build = file.split("-")[2];
-  const origin = root.replace("14152/", build + "/") + file;
+  const origin = root.replace("14153/", build + "/") + file;
   const redirectToAsset = () => new Response(null, {
     status: 302,
     headers: { Location: origin, "Cache-Control": "no-store" },
