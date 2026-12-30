@@ -1,18 +1,18 @@
 {
   "version": "1.4.1",
-  "build": 14152,
+  "build": 14153,
   "packages": [
     {
       "name": "Apple Silicon",
       "arch": "arm64",
-      "bytes": 31485668,
-      "sha256": "b38b79f6d78aff47145114ada77e364d71d1d09ffab789db21d3150fc538a6bc"
+      "bytes": 37165671,
+      "sha256": "76dd1515e303559f863d59d5fef38d9420c0ec5d0a61de56ffdf478b9c952d5c"
     },
     {
       "name": "Intel",
       "arch": "x86_64",
-      "bytes": 32617225,
-      "sha256": "5a03eace9dae3a0fb653f4ee6a5b72c9527ac9c5c26357057c6b912e161ee868"
+      "bytes": 38725247,
+      "sha256": "2ccb9b8a689d5a6a1dfa99a78252c40139779508c27dcd2e12fb5bf1ef9085a9"
     }
   ]
 }
