@@ -131,6 +131,8 @@
 .download span { font-size: 13px; font-weight: 450; opacity: .76; }
 .download:hover { background: var(--teal); }
 .help { text-align: center; text-wrap: pretty; margin: 22px 0 30px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.help a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; color: var(--teal); }
+.help a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .help strong { color: var(--ink); font-weight: 560; }
 .source { margin-bottom: 30px; font-size: 14px; line-height: 1.7; color: var(--muted); }
 .source h2 { font-size: 16px; font-weight: 550; color: var(--ink); margin-bottom: 6px; }
