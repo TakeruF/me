@@ -132,6 +132,14 @@
 .download:hover { background: var(--teal); }
 .help { text-align: center; text-wrap: pretty; margin: 22px 0 30px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .help strong { color: var(--ink); font-weight: 560; }
+.source { margin-bottom: 30px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.source h2 { font-size: 16px; font-weight: 550; color: var(--ink); margin-bottom: 6px; }
+.source p { text-wrap: pretty; }
+.source div { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-top: 8px; }
+.source a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 6px; min-height: 36px; color: var(--ink); }
+.source a span { font-size: 13px; color: var(--muted); }
+.source svg { color: var(--teal); }
+.source a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
 .feedback, .feedback a, .wechat { display: flex; align-items: center; gap: 6px; }
 .feedback {
   justify-content: center;

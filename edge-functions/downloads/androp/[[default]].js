@@ -1,7 +1,12 @@
-// Serve only the notarized beta downloads. Never forward client cookies or
+// Serve only the notarized beta downloads and their source archives. The list
+// is written by scripts/update-androp-beta.mjs. Never forward client cookies or
 // credentials to GitHub, and never cache a temporary release-assets URL.
-const root = "https://github.com/TakeruF/me/releases/download/androp-beta-14154/";
+const root = "https://github.com/TakeruF/me/releases/download/androp-beta-";
 const packages = new Map([
+  ["anDrop-1.4.1-14155-arm64.dmg", 38005535],
+  ["anDrop-1.4.1-14155-x86_64.dmg", 39564747],
+  ["anDrop-1.4.1-14155-source.zip", 1990277],
+  ["anDropMi-1.4.1-14155-source.zip", 44584342],
   ["anDrop-1.4.1-14154-arm64.dmg", 37064558],
   ["anDrop-1.4.1-14154-x86_64.dmg", 38669050],
   ["anDrop-1.4.1-14153-arm64.dmg", 37165671],
@@ -29,7 +34,7 @@ export async function onRequest({ request }) {
 
   // Keep previously issued links usable on cached copies of the beta page.
   const build = file.split("-")[2];
-  const origin = root.replace("14154/", build + "/") + file;
+  const origin = `${root}${build}/${file}`;
   const redirectToAsset = () => new Response(null, {
     status: 302,
     headers: { Location: origin, "Cache-Control": "no-store" },
@@ -61,7 +66,7 @@ export async function onRequest({ request }) {
   }
   const headers = new Headers({
     "Content-Disposition": `attachment; filename="${file}"`,
-    "Content-Type": "application/octet-stream",
+    "Content-Type": file.endsWith(".zip") ? "application/zip" : "application/octet-stream",
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": partial ? "no-store" : "public, max-age=86400, immutable",
     "Accept-Ranges": "bytes",
