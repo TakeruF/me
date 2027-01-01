@@ -14,5 +14,19 @@
       "bytes": 38669050,
       "sha256": "58a34322e663c48b50273ce1162d532808bdb892826a86d1f8619b5428ee14ce"
     }
+  ],
+  "sources": [
+    {
+      "file": "anDrop-1.4.1-14154-source.zip",
+      "license": "GPL-3.0-only",
+      "bytes": 1872100,
+      "sha256": "f5c257c9704f5f922af4dec6b9418e4b78bd8cca054e5778c0c18d3268ccd6a7"
+    },
+    {
+      "file": "anDropMi-1.4.1-14154-source.zip",
+      "license": "AGPL-3.0-only",
+      "bytes": 44557500,
+      "sha256": "f2a9257e5a2deb29397b622b0e7f90aa0caec3f63f504ad21a22d6b7531c5d61"
+    }
   ]
 }

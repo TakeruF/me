@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, BadgeCheck, ChevronDown, Download, Mail, MessagesSquare } from "lucide-react";
+import { ArrowLeft, BadgeCheck, ChevronDown, Download, FileText, Mail, MessagesSquare } from "lucide-react";
 import { localizedMetadata, type LocaleProps } from "@/lib/i18n";
 import release from "@/lib/androp-beta.json";
 import CopyID from "./copy-id";
@@ -26,6 +26,11 @@ const copy = {
     test: "请在同一可信 Wi-Fi 下测试，临时配对码会以明文传输。在手机「互传」中打开连接电脑页面，再在 Mac 上选择手机发送文件。接收时先关闭设备选择窗口，在传输窗口点「允许一次」，再确认接收文件。",
     changes: "从 Mac 发往 vivo 或 iQOO 时，anDrop 能识别更多连接响应格式。为改善 HarmonyOS 4.2 上的设备发现，华为分享新增了对部分旧版广播格式的支持，并减少了设备列表中的重复项。",
     note: "不同机型的兼容性仍在验证中。若找不到设备或传输失败，请从「设置」的「开发者模式」导出诊断报告。分享前请先检查报告内容。",
+    source: "开源许可与源代码",
+    sourceApp: "anDrop 主程序采用 GPL-3.0-only 许可。",
+    sourceMi: "小米同账号互传使用独立组件 anDropMi，该组件基于 XiaomiInterconnect 修改，采用 AGPL-3.0-only 许可。",
+    sourceFree: "本版本对应的完整源代码及构建说明可免费下载。",
+    sourceDownload: "下载 {name} 源代码", licenses: "查看开源许可",
     hashes: "校验文件", support: "测试反馈", back: "返回 anDrop",
     wechat: "微信号", copy: "复制微信号", copied: "已复制", manual: "请手动复制",
   },
@@ -46,6 +51,11 @@ const copy = {
     test: "一時ペアリングコードは平文で送信されます。信頼できる同じ Wi-Fi に接続し、スマホの「互传」で PC 接続画面を開き、Mac から送信先を選んでください。受信時は送信先一覧を閉じ、転送画面で一度だけ許可してからファイルを確認します。",
     changes: "Mac から vivo・iQOO への送信時に、より多くの形式の接続応答を読み取れるようになりました。华为分享では、HarmonyOS 4.2 での検出改善に向けて一部の旧形式の探索信号に対応し、送信先の重複表示を減らしました。",
     note: "機種ごとの動作は引き続き検証中です。端末が見つからない場合や転送に失敗した場合は、設定の開発者モードから診断レポートを書き出し、内容を確認してから共有してください。",
+    source: "オープンソースライセンスとソースコード",
+    sourceApp: "anDrop 本体は GPL-3.0-only で公開しています。",
+    sourceMi: "Xiaomi の同じアカウント間での転送には、XiaomiInterconnect を改変した独立コンポーネント anDropMi（AGPL-3.0-only）を使用します。",
+    sourceFree: "このバージョンに対応する完全なソースコードとビルド手順を無料でダウンロードできます。",
+    sourceDownload: "{name} のソースコード", licenses: "ライセンスを見る",
     hashes: "ファイルの検証", support: "フィードバック", back: "anDrop に戻る",
     wechat: "WeChat ID", copy: "WeChat ID をコピー", copied: "コピーしました", manual: "手動でコピーしてください",
   },
@@ -66,6 +76,11 @@ const copy = {
     test: "Use the same trusted Wi-Fi network. The temporary pairing code is sent in plain text. To send, open the PC connection screen in vivo Share and select the phone on your Mac. To receive, close the recipient picker, choose Allow Once in Transfers, then confirm the files.",
     changes: "When sending to vivo or iQOO phones, anDrop now recognizes more connection responses. To help find devices running HarmonyOS 4.2, Huawei Share now recognizes older discovery messages. It also filters out more duplicate entries.",
     note: "Testing across phone models is still in progress. If a device is missing or a transfer fails, export a diagnostic report from Developer Mode in Settings. Review it before sharing.",
+    source: "Open-source licenses and source code",
+    sourceApp: "anDrop is licensed under GPL-3.0-only.",
+    sourceMi: "Transfers within one Xiaomi account use anDropMi, a separate component modified from XiaomiInterconnect under AGPL-3.0-only.",
+    sourceFree: "The complete source code and build instructions for this version are free to download.",
+    sourceDownload: "Download {name} source", licenses: "View licenses",
     hashes: "Verify files", support: "Beta feedback", back: "Back to anDrop",
     wechat: "WeChat ID", copy: "Copy WeChat ID", copied: "Copied", manual: "Please copy manually",
   },
@@ -86,6 +101,11 @@ const copy = {
     test: "임시 페어링 코드가 평문으로 전송되므로 신뢰할 수 있는 동일한 Wi-Fi에 연결하세요. 휴대폰의 vivo Share에서 PC 연결 화면을 열고 Mac에서 휴대폰을 선택하세요. 수신할 때는 기기 선택 창을 닫고 전송 창에서 한 번 허용한 다음 파일을 확인하세요.",
     changes: "Mac에서 vivo 또는 iQOO 휴대폰으로 전송할 때 더 다양한 연결 응답을 인식합니다. Huawei Share는 HarmonyOS 4.2 기기를 더 잘 찾을 수 있도록 일부 구형 검색 메시지를 지원하며, 목록에 같은 기기가 중복 표시되는 경우를 줄였습니다.",
     note: "기종별 테스트는 아직 진행 중입니다. 기기가 보이지 않거나 전송이 실패하면 설정의 개발자 모드에서 진단 보고서를 내보내세요. 공유하기 전에 내용을 확인해 주세요.",
+    source: "오픈 소스 라이선스 및 소스 코드",
+    sourceApp: "anDrop 본체는 GPL-3.0-only 라이선스로 제공됩니다.",
+    sourceMi: "같은 Xiaomi 계정의 기기 간 전송에는 XiaomiInterconnect를 수정한 독립 구성 요소 anDropMi(AGPL-3.0-only)를 사용합니다.",
+    sourceFree: "이 버전에 해당하는 전체 소스 코드와 빌드 안내를 무료로 내려받을 수 있습니다.",
+    sourceDownload: "{name} 소스 코드 다운로드", licenses: "라이선스 보기",
     hashes: "파일 확인", support: "베타 피드백", back: "anDrop으로 돌아가기",
     wechat: "WeChat ID", copy: "WeChat ID 복사", copied: "복사됨", manual: "직접 복사해 주세요",
   },
@@ -105,6 +125,7 @@ export async function generateMetadata({ params }: LocaleProps): Promise<Metadat
 export default async function Beta({ params }: LocaleProps) {
   const { lang } = await params;
   const text = copy[lang];
+  const hasMi = release.sources.some(({ license }) => license === "AGPL-3.0-only");
   return (
     <main id="main" className={styles.page}>
       <div className={styles.hero}>
@@ -160,6 +181,22 @@ export default async function Beta({ params }: LocaleProps) {
         })}
       </div>
       <p className={styles.help}><strong>{text.which}</strong>{" "}{text.help}</p>
+      <section className={styles.source} aria-labelledby="source">
+        <h2 id="source">{text.source}</h2>
+        <p>{[text.sourceApp, hasMi && text.sourceMi, text.sourceFree].filter(Boolean).join(lang === "en" || lang === "ko" ? " " : "")}</p>
+        <div>
+          {release.sources.map(({ file, license, bytes }) => (
+            <a key={file} href={`/downloads/androp/${file}`} download={file}>
+              <Download size={15} aria-hidden="true" />
+              {text.sourceDownload.replace("{name}", file.split("-")[0])}
+              <span>{license} · {(bytes / 1000000).toFixed(1)} MB</span>
+            </a>
+          ))}
+          <a href={`https://github.com/TakeruF/androp/blob/main/${lang === "zh" ? "NOTICE.md" : "NOTICE.en.md"}`}>
+            <FileText size={15} aria-hidden="true" />{text.licenses}
+          </a>
+        </div>
+      </section>
       <div className={styles.more}>
         <details>
           <summary>{text.install}<ChevronDown size={18} aria-hidden="true" /></summary>
@@ -175,6 +212,7 @@ export default async function Beta({ params }: LocaleProps) {
         <details>
           <summary>{text.hashes} <span>SHA-256</span><ChevronDown size={18} aria-hidden="true" /></summary>
           {release.packages.map(({ name, sha256 }) => <p key={name}>{name}<code>{sha256}</code></p>)}
+          {release.sources.map(({ file, sha256 }) => <p key={file}>{file}<code>{sha256}</code></p>)}
         </details>
         <div className={styles.links}>
           <Link href={`/${lang}/projects/androp`}><ArrowLeft size={15} aria-hidden="true" />{text.back}</Link>

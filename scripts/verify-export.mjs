@@ -257,7 +257,19 @@ for (const source of ['/androp/beta', '/androp/beta/']) {
 }
 assert.deepEqual(beta.packages.map(item => item.arch).sort(), ['arm64', 'x86_64']);
 const downloadSource = read('edge-functions/downloads/androp/[[default]].js');
-assert.ok(downloadSource.includes(`https://github.com/TakeruF/me/releases/download/androp-beta-${beta.build}/`));
+assert.ok(downloadSource.includes('https://github.com/TakeruF/me/releases/download/androp-beta-'));
+// Issued links must keep working, and every build since 14149 offers its source.
+const issued = [...downloadSource.matchAll(/\["(anDrop(?:Mi)?-[\d.]+-(\d+)-[^"]+)", \d+\]/g)];
+for (const build of new Set([...issued.map(item => item[2]), '14149', '14150', '14151', '14152', '14153', '14154'])) {
+ const files = issued.filter(item => item[2] === build).map(item => item[1]);
+ for (const suffix of ['arm64.dmg', 'x86_64.dmg', 'source.zip']) {
+  assert.ok(files.some(file => file.startsWith('anDrop-') && file.endsWith(`-${build}-${suffix}`)), `Missing ${suffix} for beta ${build}`);
+ }
+}
+assert.equal(beta.sources[0].file, `anDrop-${beta.version}-${beta.build}-source.zip`);
+for (const item of beta.sources) {
+ assert.ok(item.file.includes(`-${beta.version}-${beta.build}-`) && downloadSource.includes(`["${item.file}", ${item.bytes}]`), `Missing edge download for ${item.file}`);
+}
 for (const pkg of beta.packages) {
  const file = `anDrop-${beta.version}-${beta.build}-${pkg.arch}.dmg`;
  assert.ok(downloadSource.includes(`["${file}", ${pkg.bytes}]`), `Missing edge download for ${file}`);
@@ -275,6 +287,10 @@ for (const locale of locales) {
   assert.match(pkg.sha256, /^[a-f0-9]{64}$/);
   assert.ok(page.includes(pkg.sha256));
  }
+ for (const item of beta.sources) {
+  assert.ok(page.includes(`href="/downloads/androp/${item.file}"`) && page.includes(item.sha256) && page.includes(item.license), `${locale} source ${item.file}`);
+ }
+ assert.ok(page.includes('https://github.com/TakeruF/androp/blob/main/NOTICE'), `${locale} beta licenses`);
 }
 assert.ok(read('out/androp.html').includes('navigator.languages'));
 for (const locale of locales) {

@@ -1,19 +1,28 @@
-// Serve only the notarized beta downloads. Never forward client cookies or
+// Serve only the notarized beta downloads and their source archives. The list
+// is written by scripts/update-androp-beta.mjs. Never forward client cookies or
 // credentials to GitHub, and never cache a temporary release-assets URL.
-const root = "https://github.com/TakeruF/me/releases/download/androp-beta-14154/";
+const root = "https://github.com/TakeruF/me/releases/download/androp-beta-";
 const packages = new Map([
   ["anDrop-1.4.1-14154-arm64.dmg", 37064558],
   ["anDrop-1.4.1-14154-x86_64.dmg", 38669050],
+  ["anDrop-1.4.1-14154-source.zip", 1872100],
+  ["anDropMi-1.4.1-14154-source.zip", 44557500],
   ["anDrop-1.4.1-14153-arm64.dmg", 37165671],
   ["anDrop-1.4.1-14153-x86_64.dmg", 38725247],
+  ["anDrop-1.4.1-14153-source.zip", 1850981],
+  ["anDropMi-1.4.1-14153-source.zip", 44549970],
   ["anDrop-1.4.1-14152-arm64.dmg", 31485668],
   ["anDrop-1.4.1-14152-x86_64.dmg", 32617225],
+  ["anDrop-1.4.1-14152-source.zip", 1838686],
   ["anDrop-1.4.1-14151-arm64.dmg", 31471121],
   ["anDrop-1.4.1-14151-x86_64.dmg", 32605888],
+  ["anDrop-1.4.1-14151-source.zip", 1834943],
   ["anDrop-1.4.1-14150-arm64.dmg", 31470343],
   ["anDrop-1.4.1-14150-x86_64.dmg", 32607343],
+  ["anDrop-1.4.1-14150-source.zip", 1835127],
   ["anDrop-1.4.1-14149-arm64.dmg", 31361947],
   ["anDrop-1.4.1-14149-x86_64.dmg", 32488142],
+  ["anDrop-1.4.1-14149-source.zip", 1822106],
 ]);
 
 export async function onRequest({ request }) {
@@ -29,7 +38,7 @@ export async function onRequest({ request }) {
 
   // Keep previously issued links usable on cached copies of the beta page.
   const build = file.split("-")[2];
-  const origin = root.replace("14154/", build + "/") + file;
+  const origin = `${root}${build}/${file}`;
   const redirectToAsset = () => new Response(null, {
     status: 302,
     headers: { Location: origin, "Cache-Control": "no-store" },
@@ -61,7 +70,7 @@ export async function onRequest({ request }) {
   }
   const headers = new Headers({
     "Content-Disposition": `attachment; filename="${file}"`,
-    "Content-Type": "application/octet-stream",
+    "Content-Type": file.endsWith(".zip") ? "application/zip" : "application/octet-stream",
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": partial ? "no-store" : "public, max-age=86400, immutable",
     "Accept-Ranges": "bytes",
