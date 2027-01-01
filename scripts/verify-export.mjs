@@ -292,6 +292,7 @@ for (const locale of locales) {
  for (const item of beta.sources) {
   assert.ok(page.includes(`href="/downloads/androp/${item.file}"`) && page.includes(item.sha256) && page.includes(item.license), `${locale} source ${item.file}`);
  }
+ assert.ok(page.includes(`href="https://github.com/TakeruF/me/releases/tag/androp-beta-${beta.build}"`), `${locale} beta release link`);
  assert.ok(page.includes(beta.third_party_source.url) && page.includes(beta.third_party_source.sha256));
  for (const brand of ['HONOR', 'OPPO', 'OneHop', 'vivo', 'iQOO', 'MacBook']) assert.ok(page.includes(brand), brand);
  assert.ok(page.includes('https://github.com/TakeruF/androp/blob/main/NOTICE'), `${locale} beta licenses`);

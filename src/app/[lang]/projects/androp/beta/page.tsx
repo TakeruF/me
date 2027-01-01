@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, BadgeCheck, ChevronDown, Download, FileText, Mail, MessagesSquare } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, ChevronDown, Download, FileText, Mail, MessagesSquare } from "lucide-react";
 import { localizedMetadata, type LocaleProps } from "@/lib/i18n";
 import release from "@/lib/androp-beta.json";
 import CopyID from "./copy-id";
@@ -36,6 +36,7 @@ const copy = {
     privacy: "测试版隐私说明",
     dataUse: "关联小米账号会联系小米申请证书。开启接收后，Mac 会在局域网查找同账号设备。向附近设备发送图片时，对方可能在接收前看到缩略图。只有在你确认后，anDrop 才会暂停 vivo 办公套件的后台连接服务。详细诊断可能包含设备标识、IP 地址和文件名，报告不会自动发送。",
     sourceFree: "本版本对应的完整源代码及构建说明可免费下载。",
+    github: "在 GitHub 下载并查看更新说明",
     sourceDownload: "下载 {name} 源代码", licenses: "查看开源许可",
     hashes: "校验文件", support: "测试反馈", back: "返回 anDrop",
     wechat: "微信号", copy: "复制微信号", copied: "已复制", manual: "请手动复制",
@@ -67,6 +68,7 @@ const copy = {
     privacy: "ベータ版で扱うデータ",
     dataUse: "Xiaomi アカウント連携時は、証明書の発行を Xiaomi に申請します。受信がオンの間は、同じアカウントの端末を LAN 上で探します。画像の送信先には承認前にサムネイルが表示される場合があります。vivo 办公套件のバックグラウンド接続は、確認操作の後にのみ停止します。詳細な診断には端末識別子・IP アドレス・ファイル名が含まれる場合があります。レポートは自動送信されません。",
     sourceFree: "このバージョンに対応する完全なソースコードとビルド手順を無料でダウンロードできます。",
+    github: "GitHub でダウンロード・変更点を確認",
     sourceDownload: "{name} のソースコード", licenses: "ライセンスを見る",
     hashes: "ファイルの検証", support: "フィードバック", back: "anDrop に戻る",
     wechat: "WeChat ID", copy: "WeChat ID をコピー", copied: "コピーしました", manual: "手動でコピーしてください",
@@ -98,6 +100,7 @@ const copy = {
     privacy: "Beta privacy notes",
     dataUse: "Linking a Xiaomi account contacts Xiaomi for a certificate. While receiving is on, your Mac looks for devices on that account over the LAN. Recipients may see a thumbnail before accepting an image. anDrop pauses the vivo Office Kit background connection service only after you confirm. Detailed diagnostics may include device identifiers, IP addresses and file names. Reports stay on your Mac until you share them.",
     sourceFree: "The complete source code and build instructions for this version are free to download.",
+    github: "Download and view release notes on GitHub",
     sourceDownload: "Download {name} source", licenses: "View licenses",
     hashes: "Verify files", support: "Beta feedback", back: "Back to anDrop",
     wechat: "WeChat ID", copy: "Copy WeChat ID", copied: "Copied", manual: "Please copy manually",
@@ -129,6 +132,7 @@ const copy = {
     privacy: "베타 버전 개인정보 안내",
     dataUse: "Xiaomi 계정을 연결하면 Xiaomi에 인증서 발급을 요청합니다. 수신을 켜면 Mac이 LAN에서 같은 계정의 기기를 찾습니다. 사진 수신을 승인하기 전에 상대방이 미리보기를 볼 수 있습니다. vivo 오피스 키트의 백그라운드 연결 서비스는 사용자가 확인한 후에만 일시 정지됩니다. 상세 진단에는 기기 식별자, IP 주소, 파일 이름이 포함될 수 있으며 보고서는 자동 전송되지 않습니다.",
     sourceFree: "이 버전에 해당하는 전체 소스 코드와 빌드 안내를 무료로 내려받을 수 있습니다.",
+    github: "GitHub에서 다운로드 및 변경 사항 확인",
     sourceDownload: "{name} 소스 코드 다운로드", licenses: "라이선스 보기",
     hashes: "파일 확인", support: "베타 피드백", back: "anDrop으로 돌아가기",
     wechat: "WeChat ID", copy: "WeChat ID 복사", copied: "복사됨", manual: "직접 복사해 주세요",
@@ -204,7 +208,12 @@ export default async function Beta({ params }: LocaleProps) {
           );
         })}
       </div>
-      <p className={styles.help}><strong>{text.which}</strong>{" "}{text.help}</p>
+      <div className={styles.help}>
+        <p><strong>{text.which}</strong>{" "}{text.help}</p>
+        <a href={`https://github.com/TakeruF/me/releases/tag/androp-beta-${release.build}`}>
+          {text.github}<ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>
       <section className={styles.source} aria-labelledby="source">
         <h2 id="source">{text.source}</h2>
         <p>{[text.sourceApp, hasMi && text.sourceMi, text.sourceFree].filter(Boolean).join(lang === "en" || lang === "ko" ? " " : "")}</p>
