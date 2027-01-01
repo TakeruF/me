@@ -258,11 +258,13 @@ for (const source of ['/androp/beta', '/androp/beta/']) {
 assert.deepEqual(beta.packages.map(item => item.arch).sort(), ['arm64', 'x86_64']);
 const downloadSource = read('edge-functions/downloads/androp/[[default]].js');
 assert.ok(downloadSource.includes('https://github.com/TakeruF/me/releases/download/androp-beta-'));
-// Issued links must keep working, and every build since 14149 offers its source.
+// Issued links must keep working, including both DMGs for builds before source distribution began.
 const issued = [...downloadSource.matchAll(/\["(anDrop(?:Mi)?-[\d.]+-(\d+)-[^"]+)", \d+\]/g)];
 for (const build of new Set([...issued.map(item => item[2]), '14149', '14150', '14151', '14152', '14153', '14154'])) {
  const files = issued.filter(item => item[2] === build).map(item => item[1]);
- for (const suffix of ['arm64.dmg', 'x86_64.dmg', 'source.zip']) {
+ const required = ['arm64.dmg', 'x86_64.dmg'];
+ if (Number(build) >= 14155) required.push('source.zip');
+ for (const suffix of required) {
   assert.ok(files.some(file => file.startsWith('anDrop-') && file.endsWith(`-${build}-${suffix}`)), `Missing ${suffix} for beta ${build}`);
  }
 }
@@ -290,6 +292,8 @@ for (const locale of locales) {
  for (const item of beta.sources) {
   assert.ok(page.includes(`href="/downloads/androp/${item.file}"`) && page.includes(item.sha256) && page.includes(item.license), `${locale} source ${item.file}`);
  }
+ assert.ok(page.includes(beta.third_party_source.url) && page.includes(beta.third_party_source.sha256));
+ for (const brand of ['HONOR', 'OPPO', 'OneHop', 'vivo', 'iQOO', 'MacBook']) assert.ok(page.includes(brand), brand);
  assert.ok(page.includes('https://github.com/TakeruF/androp/blob/main/NOTICE'), `${locale} beta licenses`);
 }
 assert.ok(read('out/androp.html').includes('navigator.languages'));

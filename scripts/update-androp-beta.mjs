@@ -41,6 +41,10 @@ if (folder) {
   });
 }
 if (build === page.build) {
+  const { url, sha256 } = release.third_party_source;
+  assert.ok(url.startsWith('https://github.com/TakeruF/me/releases/download/androp-beta-'));
+  assert.match(sha256, /^[a-f0-9]{64}$/);
+  page.third_party_source = { url, sha256 };
   page.sources = sources.map(({ file, license, bytes, sha256 }) => ({ file, license, bytes, sha256 }));
   writeFileSync(metadataPath, JSON.stringify(page, null, 2) + '\n');
 }

@@ -92,7 +92,7 @@ anDrop is listed under Everyday tools and at `/{en,ja,zh,ko}/projects/androp`, w
 
 ### anDrop beta
 
-`/androp/beta` redirects to `/zh/projects/androp/beta` in every browser language. The four localized pages are excluded from indexing and the sitemap. The download buttons use `/downloads/androp/` and the EdgeOne function streams the DMGs and source archives from the [site prerelease](https://github.com/TakeruF/me/releases/tag/androp-beta-14149). This leaves the stable anDrop release and Sparkle feed unchanged.
+`/androp/beta` redirects to `/zh/projects/androp/beta` in every browser language. The four localized pages are excluded from indexing and the sitemap. The download buttons use `/downloads/androp/` and the EdgeOne function streams the DMGs and source archives from the [site prerelease](https://github.com/TakeruF/me/releases/tag/androp-beta-14155). This leaves the stable anDrop release and Sparkle feed unchanged.
 
 For a new beta, first publish the versioned DMGs, the source archives and the source section of the release notes. `scripts/package-corresponding-source.py` in `TakeruF/androp` creates the archives and `source-<build>.json`. Then run the following command, which updates `src/lib/androp-beta.json` and the download allowlist in `edge-functions/downloads/androp/[[default]].js` together and keeps all earlier links:
 

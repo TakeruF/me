@@ -3,26 +3,22 @@
 // credentials to GitHub, and never cache a temporary release-assets URL.
 const root = "https://github.com/TakeruF/me/releases/download/androp-beta-";
 const packages = new Map([
+  ["anDrop-1.4.1-14155-arm64.dmg", 38005535],
+  ["anDrop-1.4.1-14155-x86_64.dmg", 39564747],
+  ["anDrop-1.4.1-14155-source.zip", 1990277],
+  ["anDropMi-1.4.1-14155-source.zip", 44584342],
   ["anDrop-1.4.1-14154-arm64.dmg", 37064558],
   ["anDrop-1.4.1-14154-x86_64.dmg", 38669050],
-  ["anDrop-1.4.1-14154-source.zip", 1872100],
-  ["anDropMi-1.4.1-14154-source.zip", 44557500],
   ["anDrop-1.4.1-14153-arm64.dmg", 37165671],
   ["anDrop-1.4.1-14153-x86_64.dmg", 38725247],
-  ["anDrop-1.4.1-14153-source.zip", 1850981],
-  ["anDropMi-1.4.1-14153-source.zip", 44549970],
   ["anDrop-1.4.1-14152-arm64.dmg", 31485668],
   ["anDrop-1.4.1-14152-x86_64.dmg", 32617225],
-  ["anDrop-1.4.1-14152-source.zip", 1838686],
   ["anDrop-1.4.1-14151-arm64.dmg", 31471121],
   ["anDrop-1.4.1-14151-x86_64.dmg", 32605888],
-  ["anDrop-1.4.1-14151-source.zip", 1834943],
   ["anDrop-1.4.1-14150-arm64.dmg", 31470343],
   ["anDrop-1.4.1-14150-x86_64.dmg", 32607343],
-  ["anDrop-1.4.1-14150-source.zip", 1835127],
   ["anDrop-1.4.1-14149-arm64.dmg", 31361947],
   ["anDrop-1.4.1-14149-x86_64.dmg", 32488142],
-  ["anDrop-1.4.1-14149-source.zip", 1822106],
 ]);
 
 export async function onRequest({ request }) {

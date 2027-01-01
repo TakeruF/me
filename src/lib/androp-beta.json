@@ -1,32 +1,36 @@
 {
   "version": "1.4.1",
-  "build": 14154,
+  "build": 14155,
   "packages": [
     {
       "name": "Apple Silicon",
       "arch": "arm64",
-      "bytes": 37064558,
-      "sha256": "48d608205535d05888f6b2f365339ada9715cd8c99ac5f4587c21e1f2822df39"
+      "bytes": 38005535,
+      "sha256": "b5fd4ff4d14262afb06fa0d172527d3c3b5c28931b7111cda678710ddfb40d6a"
     },
     {
       "name": "Intel",
       "arch": "x86_64",
-      "bytes": 38669050,
-      "sha256": "58a34322e663c48b50273ce1162d532808bdb892826a86d1f8619b5428ee14ce"
+      "bytes": 39564747,
+      "sha256": "d097c3ddc0dfbd23fa59fa2288056df5df67e67127eba33b5d85688475d93159"
     }
   ],
   "sources": [
     {
-      "file": "anDrop-1.4.1-14154-source.zip",
+      "file": "anDrop-1.4.1-14155-source.zip",
       "license": "GPL-3.0-only",
-      "bytes": 1872100,
-      "sha256": "f5c257c9704f5f922af4dec6b9418e4b78bd8cca054e5778c0c18d3268ccd6a7"
+      "bytes": 1990277,
+      "sha256": "a15628bfd777ffbb1534504dd49d3258736a57d6292b8b6ec937a76187cac3a1"
     },
     {
-      "file": "anDropMi-1.4.1-14154-source.zip",
+      "file": "anDropMi-1.4.1-14155-source.zip",
       "license": "AGPL-3.0-only",
-      "bytes": 44557500,
-      "sha256": "f2a9257e5a2deb29397b622b0e7f90aa0caec3f63f504ad21a22d6b7531c5d61"
+      "bytes": 44584342,
+      "sha256": "a30bf2939f70a64ccdfcc6fd37701f3675f169384ffc2f6261401ae53b224b51"
     }
-  ]
+  ],
+  "third_party_source": {
+    "url": "https://github.com/TakeruF/me/releases/download/androp-beta-14155/anDrop-1.4.1-third-party-sources.zip",
+    "sha256": "5d3d9773808a4fe65be7432474aeb72308156b229a44a52cb9defd79f4c9fc80"
+  }
 }
