@@ -42,15 +42,17 @@ After signing in, click **Re-check** in Token Meter.
 
 To show your remaining Claude plan usage, Token Meter must read the `Claude Code-credentials` item that Claude Code saved in macOS Keychain.
 
-The first time it reads the item, macOS displays a dialog similar to this:
+Normally no dialog appears. If macOS does not let Token Meter read the item directly, Token Meter reads it through `/usr/bin/security`, the macOS tool Claude Code itself uses to store the item. It keeps a copy of the access token in its own Keychain item and never asks for your password in the background.
+
+If that is not possible either, Token Meter shows an **Allow Keychain access** button. Only after you click it can macOS display a dialog similar to this:
 
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
-- Choose **Always Allow** to prevent the dialog from appearing on future refreshes.
-- Choose **Allow** to grant access once. Token Meter keeps a copy of the access token in its own Keychain item, so macOS asks again only after Claude Code has refreshed its token (about every 8 hours).
+- Choose **Always Allow** to let this version of Token Meter read the item from now on.
+- Choose **Allow** to grant access once. The button may return after Claude Code has refreshed its token (about every 8 hours).
 - Choose **Deny** to reject access. You will then need to follow the steps under “If you selected Deny.”
 
-Token Meter's **Allow Keychain access** button performs this read once on demand so the dialog appears immediately after you click, rather than during a background refresh.
+Token Meter's **Allow Keychain access** button performs this read once on demand so any dialog appears immediately after you click, rather than during a background refresh.
 
 #### If you selected Deny
 
@@ -70,7 +72,7 @@ If you do not want Claude usage displayed, turn off **Claude plan usage** in Set
 | “Your sign-in has expired” does not disappear | Start `claude`, run `/login` again, and click **Re-check** when finished. |
 | `command not found: claude` | The install location is not on your `PATH`. Check `.zprofile` and `.zshrc`. |
 | Access is denied without a dialog | Follow the steps under “If you selected Deny.” |
-| You replaced the app with a newly signed build | macOS treats it as a different binary, so you must grant Keychain access again. |
+| You replaced the app with a newly signed build | macOS treats it as a different binary and forgets an earlier **Always Allow**. Token Meter then reads through `/usr/bin/security`, so normally you need to do nothing. |
 
 ---
 
@@ -112,12 +114,14 @@ claude
 
 Claude のプラン残量を表示するには、Claude Code が macOS Keychain に保存した `Claude Code-credentials` を Token Meter が読み取る必要があります。
 
-初回の読み取りで macOS 自身が次のようなダイアログを出します。
+通常、ダイアログは出ません。macOS が Token Meter による直接の読み取りを許可しない場合は、Claude Code 自身が項目の保存に使う macOS 標準ツール `/usr/bin/security` 経由で読み取ります。アクセストークンのコピーは自分専用の Keychain 項目に保持し、バックグラウンドでパスワードを求めることはありません。
+
+それでも読めない場合は「キーチェーンへのアクセスを許可」ボタンが表示されます。これを押したときだけ、macOS 自身が次のようなダイアログを出すことがあります。
 
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
-- **常に許可（Always Allow）**を選ぶと、以後の更新では聞かれません。
-- **許可（Allow）**を選ぶと 1 回だけ許可されます。Token Meter はアクセストークンのコピーを自分専用の Keychain 項目に保持するため、次に聞かれるのは Claude Code がトークンを更新した後（約8時間ごと）です。
+- **常に許可（Always Allow）**を選ぶと、このバージョンの Token Meter は以後そのまま読み取れます。
+- **許可（Allow）**を選ぶと 1 回だけ許可されます。Claude Code がトークンを更新した後（約8時間ごと）に、もう一度ボタンが表示されることがあります。
 - **拒否（Deny）**を選ぶと、以後は下の「拒否してしまったとき」の手順が必要になります。
 
 Token Meter の「キーチェーンへのアクセスを許可」ボタンは、この読み取りをその場で 1 回だけ実行し、バックグラウンドの更新中ではなくクリックの直後にダイアログが出るようにするためのものです。
@@ -140,7 +144,7 @@ Claude の使用量表示自体をやめたい場合は、設定で「Claudeプ�
 | 「サインインが失効しています」が消えない | `claude` を起動し、`/login` をやり直します。完了後に「再確認」を押してください。 |
 | `command not found: claude` | インストール先が `PATH` にありません。`.zprofile` と `.zshrc` を確認してください。 |
 | ダイアログが出ずに拒否される | 上記「拒否してしまったとき」の手順を実行してください。 |
-| 署名し直した版に入れ替えた | 別バイナリとして扱われるため、Keychain の許可をもう一度求められます。 |
+| 署名し直した版に入れ替えた | 別バイナリとして扱われ、以前の「常に許可」は無効になります。その場合は `/usr/bin/security` 経由で読み取るため、通常は何もする必要はありません。 |
 
 ---
 
@@ -182,12 +186,14 @@ claude
 
 要显示 Claude 套餐的剩余用量，Token Meter 必须读取 Claude Code 保存在 macOS 钥匙串中的 `Claude Code-credentials` 项目。
 
-首次读取该项目时，macOS 会显示类似以下内容的对话框：
+通常不会出现对话框。如果 macOS 不允许 Token Meter 直接读取，Token Meter 会通过 `/usr/bin/security` 读取，这是 Claude Code 自身用来保存该项目的 macOS 工具。访问令牌的副本保存在自己专用的钥匙串项目中，后台绝不会要求输入密码。
+
+如果仍无法读取，Token Meter 会显示“允许访问钥匙串”按钮。只有点击该按钮后，macOS 才可能显示类似以下内容的对话框：
 
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
-- 选择“**始终允许（Always Allow）**”，以后刷新时将不再显示此对话框。
-- 选择“**允许（Allow）**”，只会授权一次。Token Meter 会把访问令牌的副本保存在自己专用的钥匙串项目中，因此只有在 Claude Code 刷新令牌之后（约每 8 小时）才会再次询问。
+- 选择“**始终允许（Always Allow）**”，此版本的 Token Meter 以后即可直接读取。
+- 选择“**允许（Allow）**”，只会授权一次。Claude Code 刷新令牌之后（约每 8 小时），该按钮可能会再次出现。
 - 选择“**拒绝（Deny）**”，访问将被拒绝，之后需要按照“如果误选了拒绝”中的步骤操作。
 
 Token Meter 的“允许访问钥匙串”按钮会按需执行一次读取，让对话框在你点击后立即出现，而不是在后台刷新期间突然出现。
@@ -210,7 +216,7 @@ macOS 会记住每个钥匙串项目的拒绝设置，Token Meter 无法自行�
 | “登录已过期”提示一直不消失 | 启动 `claude`，再次运行 `/login`，完成后点击“重新检查”。 |
 | `command not found: claude` | 安装位置不在 `PATH` 中。请检查 `.zprofile` 和 `.zshrc`。 |
 | 没有显示对话框就被拒绝访问 | 按照上面的“如果误选了拒绝”步骤操作。 |
-| 已将应用替换为重新签名的版本 | macOS 会将其视为不同的二进制文件，因此需要重新授予钥匙串访问权限。 |
+| 已将应用替换为重新签名的版本 | macOS 会将其视为不同的二进制文件，之前的“始终允许”随之失效。此时 Token Meter 会通过 `/usr/bin/security` 读取，通常无需任何操作。 |
 
 ---
 
@@ -252,12 +258,14 @@ claude
 
 Claude 요금제의 남은 사용량을 표시하려면 Token Meter가 Claude Code가 macOS 키체인에 저장한 `Claude Code-credentials` 항목을 읽어야 합니다.
 
-처음 읽을 때 macOS가 다음과 비슷한 대화상자를 표시합니다.
+보통은 대화상자가 나타나지 않습니다. macOS가 Token Meter의 직접 읽기를 허용하지 않으면, Claude Code 자체가 항목을 저장할 때 쓰는 macOS 도구 `/usr/bin/security`를 통해 읽습니다. 액세스 토큰 사본은 자체 키체인 항목에 보관하며, 백그라운드에서 암호를 요구하지 않습니다.
+
+그래도 읽을 수 없으면 **키체인 접근 허용** 버튼이 표시됩니다. 이 버튼을 클릭한 경우에만 macOS가 다음과 비슷한 대화상자를 표시할 수 있습니다.
 
 > "Token Meter" wants to use your confidential information stored in "Claude Code-credentials" in your keychain.
 
-- **항상 허용(Always Allow)**을 선택하면 이후 새로 고침에서는 다시 묻지 않습니다.
-- **허용(Allow)**을 선택하면 한 번만 허용됩니다. Token Meter는 액세스 토큰 사본을 자체 키체인 항목에 보관하므로 Claude Code가 토큰을 갱신한 뒤(약 8시간마다)에만 다시 묻습니다.
+- **항상 허용(Always Allow)**을 선택하면 이 버전의 Token Meter는 이후 바로 읽을 수 있습니다.
+- **허용(Allow)**을 선택하면 한 번만 허용됩니다. Claude Code가 토큰을 갱신한 뒤(약 8시간마다) 버튼이 다시 나타날 수 있습니다.
 - **거부(Deny)**를 선택하면 접근이 거부되며, 이후에는 아래의 “거부를 선택한 경우” 단계를 따라야 합니다.
 
 Token Meter의 **키체인 접근 허용** 버튼은 필요할 때 이 읽기를 한 번 실행합니다. 따라서 백그라운드 새로 고침 중이 아니라 버튼을 클릭한 직후 대화상자가 표시됩니다.
@@ -280,4 +288,4 @@ Claude 사용량을 표시하지 않으려면 설정에서 **Claude 플랜 사�
 | “로그인이 만료되었습니다”가 사라지지 않음 | `claude`를 실행하고 `/login`을 다시 진행한 다음 완료 후 **다시 확인**을 클릭하세요. |
 | `command not found: claude` | 설치 경로가 `PATH`에 없습니다. `.zprofile`과 `.zshrc`를 확인하세요. |
 | 대화상자 없이 접근이 거부됨 | 위의 “거부를 선택한 경우” 단계를 따르세요. |
-| 다시 서명된 빌드로 앱을 교체함 | macOS가 다른 바이너리로 인식하므로 키체인 접근을 다시 허용해야 합니다. |
+| 다시 서명된 빌드로 앱을 교체함 | macOS가 다른 바이너리로 인식하여 이전의 “항상 허용”이 무효가 됩니다. 이때는 `/usr/bin/security`를 통해 읽으므로 보통 아무것도 할 필요가 없습니다. |
